@@ -3,6 +3,8 @@ import react from '@vitejs/plugin-react';
 
 export default defineConfig(({ mode }) => ({
   plugins: [react()],
+  // e2e builds turn on the test bridge without a local .env.e2e file.
+  ...(mode === 'e2e' ? { define: { 'import.meta.env.VITE_E2E': JSON.stringify('1') } } : {}),
   server: {
     host: '127.0.0.1',
     port: 3000,

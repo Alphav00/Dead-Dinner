@@ -8,10 +8,13 @@ test-results/
 playwright-report/
 blob-report/
 playwright/.cache/
+.env.e2e
 android/.gradle/
 android/build/
 android/app/build/
 android/local.properties
+android/app/keystore.properties
+android/app/*.keystore
 android/capacitor-cordova-android-plugins/build/
 android/app/src/main/assets/public/
 android/app/src/main/assets/capacitor.config.json

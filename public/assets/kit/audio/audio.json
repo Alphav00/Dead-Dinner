@@ -1,0 +1,332 @@
+{
+ "version": "1.0.0",
+ "generator": "art-source/kit/audio/generate_audio.py",
+ "format": {
+  "wav": "PCM 16-bit mono 44.1 kHz",
+  "ogg": "Vorbis 44.1 kHz"
+ },
+ "unlock": "unlock on first user gesture, then arm music and ambience",
+ "sfxCount": 29,
+ "sfx": {
+  "player_step_1": {
+   "file": "sfx/player_step_1.wav",
+   "group": "playerStep",
+   "durationSeconds": 0.13,
+   "peak": 0.3845,
+   "rms": 0.0551,
+   "bytes": 11510
+  },
+  "player_step_2": {
+   "file": "sfx/player_step_2.wav",
+   "group": "playerStep",
+   "durationSeconds": 0.13,
+   "peak": 0.3954,
+   "rms": 0.059,
+   "bytes": 11510
+  },
+  "player_step_3": {
+   "file": "sfx/player_step_3.wav",
+   "group": "playerStep",
+   "durationSeconds": 0.13,
+   "peak": 0.3909,
+   "rms": 0.0574,
+   "bytes": 11510
+  },
+  "player_hurt": {
+   "file": "sfx/player_hurt.wav",
+   "group": "oneShot",
+   "durationSeconds": 0.42,
+   "peak": 0.68,
+   "rms": 0.1936,
+   "bytes": 37088
+  },
+  "player_death": {
+   "file": "sfx/player_death.wav",
+   "group": "oneShot",
+   "durationSeconds": 1.15,
+   "peak": 0.72,
+   "rms": 0.1638,
+   "bytes": 101472
+  },
+  "blaster_fire_1": {
+   "file": "sfx/blaster_fire_1.wav",
+   "group": "blaster",
+   "durationSeconds": 0.17,
+   "peak": 0.64,
+   "rms": 0.1347,
+   "bytes": 15038
+  },
+  "blaster_fire_2": {
+   "file": "sfx/blaster_fire_2.wav",
+   "group": "blaster",
+   "durationSeconds": 0.17,
+   "peak": 0.64,
+   "rms": 0.1304,
+   "bytes": 15038
+  },
+  "bullet_impact_1": {
+   "file": "sfx/bullet_impact_1.wav",
+   "group": "bulletImpact",
+   "durationSeconds": 0.16,
+   "peak": 0.4956,
+   "rms": 0.0579,
+   "bytes": 14156
+  },
+  "bullet_impact_2": {
+   "file": "sfx/bullet_impact_2.wav",
+   "group": "bulletImpact",
+   "durationSeconds": 0.16,
+   "peak": 0.4652,
+   "rms": 0.0612,
+   "bytes": 14156
+  },
+  "zombie_groan_1": {
+   "file": "sfx/zombie_groan_1.wav",
+   "group": "zombieGroan",
+   "durationSeconds": 0.62,
+   "peak": 0.52,
+   "rms": 0.162,
+   "bytes": 54728
+  },
+  "zombie_groan_2": {
+   "file": "sfx/zombie_groan_2.wav",
+   "group": "zombieGroan",
+   "durationSeconds": 0.5,
+   "peak": 0.52,
+   "rms": 0.1576,
+   "bytes": 44144
+  },
+  "zombie_groan_3": {
+   "file": "sfx/zombie_groan_3.wav",
+   "group": "zombieGroan",
+   "durationSeconds": 0.72,
+   "peak": 0.52,
+   "rms": 0.1662,
+   "bytes": 63548
+  },
+  "runner_squeal_1": {
+   "file": "sfx/runner_squeal_1.wav",
+   "group": "runnerSqueal",
+   "durationSeconds": 0.3,
+   "peak": 0.5,
+   "rms": 0.1614,
+   "bytes": 26504
+  },
+  "runner_squeal_2": {
+   "file": "sfx/runner_squeal_2.wav",
+   "group": "runnerSqueal",
+   "durationSeconds": 0.3,
+   "peak": 0.5,
+   "rms": 0.1614,
+   "bytes": 26504
+  },
+  "zombie_hit_1": {
+   "file": "sfx/zombie_hit_1.wav",
+   "group": "zombieHit",
+   "durationSeconds": 0.2,
+   "peak": 0.5502,
+   "rms": 0.0923,
+   "bytes": 17684
+  },
+  "zombie_hit_2": {
+   "file": "sfx/zombie_hit_2.wav",
+   "group": "zombieHit",
+   "durationSeconds": 0.2,
+   "peak": 0.5706,
+   "rms": 0.1108,
+   "bytes": 17684
+  },
+  "zombie_die_1": {
+   "file": "sfx/zombie_die_1.wav",
+   "group": "zombieDie",
+   "durationSeconds": 0.5,
+   "peak": 0.58,
+   "rms": 0.1711,
+   "bytes": 44144
+  },
+  "zombie_die_2": {
+   "file": "sfx/zombie_die_2.wav",
+   "group": "zombieDie",
+   "durationSeconds": 0.58,
+   "peak": 0.58,
+   "rms": 0.1566,
+   "bytes": 51200
+  },
+  "zombie_die_3": {
+   "file": "sfx/zombie_die_3.wav",
+   "group": "zombieDie",
+   "durationSeconds": 0.46,
+   "peak": 0.58,
+   "rms": 0.1726,
+   "bytes": 40616
+  },
+  "zombie_spawn": {
+   "file": "sfx/zombie_spawn.wav",
+   "group": "oneShot",
+   "durationSeconds": 0.6,
+   "peak": 0.5,
+   "rms": 0.1273,
+   "bytes": 52964
+  },
+  "board_build": {
+   "file": "sfx/board_build.wav",
+   "group": "oneShot",
+   "durationSeconds": 0.44,
+   "peak": 0.62,
+   "rms": 0.0947,
+   "bytes": 38852
+  },
+  "board_hit_1": {
+   "file": "sfx/board_hit_1.wav",
+   "group": "boardHit",
+   "durationSeconds": 0.19,
+   "peak": 0.4999,
+   "rms": 0.0905,
+   "bytes": 16802
+  },
+  "board_hit_2": {
+   "file": "sfx/board_hit_2.wav",
+   "group": "boardHit",
+   "durationSeconds": 0.19,
+   "peak": 0.4844,
+   "rms": 0.0919,
+   "bytes": 16802
+  },
+  "board_break": {
+   "file": "sfx/board_break.wav",
+   "group": "oneShot",
+   "durationSeconds": 0.56,
+   "peak": 0.5995,
+   "rms": 0.0716,
+   "bytes": 49436
+  },
+  "credit_tick": {
+   "file": "sfx/credit_tick.wav",
+   "group": "oneShot",
+   "durationSeconds": 0.34,
+   "peak": 0.4532,
+   "rms": 0.0882,
+   "bytes": 30032
+  },
+  "wave_start": {
+   "file": "sfx/wave_start.wav",
+   "group": "oneShot",
+   "durationSeconds": 0.95,
+   "peak": 0.62,
+   "rms": 0.1286,
+   "bytes": 83834
+  },
+  "wave_clear": {
+   "file": "sfx/wave_clear.wav",
+   "group": "oneShot",
+   "durationSeconds": 1.35,
+   "peak": 0.64,
+   "rms": 0.1178,
+   "bytes": 119114
+  },
+  "ui_tap": {
+   "file": "sfx/ui_tap.wav",
+   "group": "oneShot",
+   "durationSeconds": 0.09,
+   "peak": 0.3214,
+   "rms": 0.0767,
+   "bytes": 7982
+  },
+  "ui_denied": {
+   "file": "sfx/ui_denied.wav",
+   "group": "oneShot",
+   "durationSeconds": 0.28,
+   "peak": 0.4,
+   "rms": 0.1683,
+   "bytes": 24740
+  }
+ },
+ "groups": {
+  "playerStep": [
+   "player_step_1",
+   "player_step_2",
+   "player_step_3"
+  ],
+  "blaster": [
+   "blaster_fire_1",
+   "blaster_fire_2"
+  ],
+  "bulletImpact": [
+   "bullet_impact_1",
+   "bullet_impact_2"
+  ],
+  "zombieGroan": [
+   "zombie_groan_1",
+   "zombie_groan_2",
+   "zombie_groan_3"
+  ],
+  "runnerSqueal": [
+   "runner_squeal_1",
+   "runner_squeal_2"
+  ],
+  "zombieHit": [
+   "zombie_hit_1",
+   "zombie_hit_2"
+  ],
+  "zombieDie": [
+   "zombie_die_1",
+   "zombie_die_2",
+   "zombie_die_3"
+  ],
+  "boardHit": [
+   "board_hit_1",
+   "board_hit_2"
+  ]
+ },
+ "loops": {
+  "lowHealth": {
+   "file": "sfx/sfx_low_health_loop.ogg",
+   "loop": true,
+   "durationSeconds": 4.0,
+   "gain": 0.55,
+   "threshold": 0.3,
+   "peak": 0.58,
+   "rms": 0.1047
+  }
+ },
+ "music": {
+  "base": {
+   "file": "music/gameplay_base_loop.ogg",
+   "loop": true,
+   "durationSeconds": 72.0,
+   "bpm": 120,
+   "bars": 36,
+   "gain": 0.55,
+   "peak": 0.82,
+   "rms": 0.152
+  },
+  "chase": {
+   "file": "music/gameplay_chase_layer.ogg",
+   "loop": true,
+   "durationSeconds": 72.0,
+   "bpm": 120,
+   "bars": 36,
+   "gain": 0.45,
+   "peak": 0.82,
+   "rms": 0.0991
+  },
+  "gameOver": {
+   "file": "music/game_over_sting.ogg",
+   "loop": false,
+   "durationSeconds": 5.0,
+   "gain": 0.7,
+   "peak": 0.78,
+   "rms": 0.133
+  }
+ },
+ "ambience": {
+  "diner": {
+   "file": "ambience/diner_loop.ogg",
+   "loop": true,
+   "durationSeconds": 24.0,
+   "gain": 0.35,
+   "peak": 0.24,
+   "rms": 0.0627
+  }
+ }
+}

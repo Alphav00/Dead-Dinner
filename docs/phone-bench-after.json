@@ -1,0 +1,41 @@
+{
+  "label": "after",
+  "timestamp": "2026-12-16T20:07:59.183Z",
+  "environment": "emulator-5556 Android 15, swiftshader_indirect software GPU, 2400x1080",
+  "coldStartMs": 1869,
+  "windowSeconds": 60,
+  "warmupSeconds": 10,
+  "inputCycles": 53,
+  "pid": "7215",
+  "focusAtEnd": "mCurrentFocus=Window{3bac716 u0 com.deaddinner.game/com.deaddinner.game.MainActivity}",
+  "summary": {
+    "totalFrames": 1420,
+    "jankyFrames": 1182,
+    "jankyPercent": 83.24,
+    "legacyJankyPercent": 100,
+    "p50Ms": 73,
+    "p90Ms": 113,
+    "p95Ms": 125,
+    "p99Ms": 150,
+    "missedVsync": 662,
+    "slowUiThread": 1103,
+    "slowIssueDraw": 1182,
+    "frameDeadlineMissed": 1182,
+    "gpuP50Ms": 15,
+    "gpuP90Ms": 4950,
+    "meanFps": 23.67
+  },
+  "framestats": {
+    "completedFrames": 120,
+    "spanSeconds": 7.82,
+    "meanFps": 15.23,
+    "intervalMeanMs": 65.68,
+    "p50Ms": 45.44,
+    "p90Ms": 71.17,
+    "p95Ms": 81.55,
+    "p99Ms": 148.21,
+    "maxMs": 2282.18,
+    "over33ms": 97,
+    "over100ms": 3
+  }
+}

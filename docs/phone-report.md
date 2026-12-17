@@ -9,9 +9,9 @@ The rules modules, Playwright canvas tests, phone test plan and first asset kit 
 - **Debug APK** (with test bridge): boot and kit load, first-tap audio unlock, two-finger touch, Board Up gating, pause/resume, pointer latency, texture memory and 10 background cycles passed on the isolated emulator.
 - **Release APK** (production bundle, no bridge): cold start, warm start, 10-minute soak, memory growth, 10 background cycles and crash/ANR scan passed on the isolated emulator. **Frame-rate gates still fail on this emulator** (software GPU plus heavy host CPU load); these numbers do not show real-phone performance.
 - **Performance change:** the static diner world is baked once into a 1280×720 RenderTexture (about 330 images become one quad). A same-emulator A/B run on the prior build showed summary mean FPS 28.83 with the bake vs. 26.23 without it (+9.9%) and janky frames 72.14% vs. 77.38%.
-- A physical phone was not reachable from this machine. All device results are from an isolated emulator (AVD `dead-dinner-verify`, Android 15 / API 35, 1080×2400, `-no-window -no-audio -gpu swiftshader_indirect`).
+- A physical phone was not reachable from this machine. All device results are from an isolated emulator (dedicated AVD, Android 15 / API 35, 1080×2400, `-no-window -no-audio -gpu swiftshader_indirect`).
 - Audio was not recorded acoustically (emulator runs with `-no-audio`). Audio decoding, unlock and loop state were verified on the debug APK and in Chromium.
-- The shared default emulator `emulator-5554` runs another project's app and was not used. Host CPU load during the final emulator runs was high (post-run sample 100%).
+- The shared default emulator runs another project's app and was not used. Host CPU load during the final emulator runs was high (post-run sample 100%).
 
 ## Builds
 
@@ -58,14 +58,14 @@ Release signing uses local test key material in the gitignored `android/app/keys
 
 - Rebuilt `app-debug.apk` from `dist-e2e`; the test-bridge chunk `testBridge-CCnXZoRI.js` is present.
 - Rebuilt `app-release.apk` from production `dist`; `index-0Mhuhqjp.js` is present and no test-bridge strings are present.
-- Installed the new release APK on isolated AVD `dead-dinner-verify` (`emulator-5558`, Android 15, 1080×2400, `-no-window -no-audio -gpu swiftshader_indirect`).
+- Installed the new release APK on an isolated AVD (Android 15, 1080×2400, `-no-window -no-audio -gpu swiftshader_indirect`).
 - Ran the current-build release soak, background cycles and crash/ANR scan. Results are in the release measurements section below.
 - Screenshot 10: 1,351,610 bytes, SHA-256 `826983a9ea30094b60ca614dee64b60b73ed43dbe82c7f38a88fd9dfd06d8649`.
 - Screenshot 11: 1,348,220 bytes, SHA-256 `79acb6baa33019920ba02caa0db78d2c6778a5eb96df58545f7424f7aea0ca26`.
 
 ## Device functional checks (debug APK)
 
-Source: `docs/phone-functional-report.json` (fresh run on the current debug APK, `2026-12-17T02:13:08Z` to `2026-12-17T02:13:51Z`, `emulator-5558`). `scripts/phone-functional.mjs` used the WebView debug bridge.
+Source: `docs/phone-functional-report.json` (fresh run on the current debug APK, `2026-12-17T02:13:08Z` to `2026-12-17T02:13:51Z`, isolated emulator). `scripts/phone-functional.mjs` used the WebView debug bridge.
 
 | Check | Result |
 | --- | --- |
@@ -89,7 +89,7 @@ Debug cold start on the emulator: 5500 ms TotalTime / 5536 ms WaitTime (`am star
 
 Source: `docs/phone-release-report.json`, `docs/phone-release-framestats.txt`, script `scripts/emulator-release-soak.mjs`.
 
-Environment: dedicated emulator (AVD `dead-dinner-verify`, `emulator-5558`), Android 15 (API 35), 1080×2400, `-no-window -no-audio -gpu swiftshader_indirect` (software GPU), host CPU load high. Soak input was automatic: `adb shell input swipe` on the two stick zones every ~1.3 s plus `KEYCODE_ENTER` every second cycle to retry from game over. This is synthetic input, not a human player.
+Environment: dedicated emulator (isolated AVD), Android 15 (API 35), 1080×2400, `-no-window -no-audio -gpu swiftshader_indirect` (software GPU), host CPU load high. Soak input was automatic: `adb shell input swipe` on the two stick zones every ~1.3 s plus `KEYCODE_ENTER` every second cycle to retry from game over. This is synthetic input, not a human player.
 
 | Measurement | Result |
 | --- | --- |
@@ -157,9 +157,9 @@ The absolute before/after numbers are **not directly comparable**: the baseline 
 - **Release JS console errors are not directly observable** because the release bundle has no test bridge. Evidence is the logcat scan (0 crash/ANR, 0 main/system error matches) plus debug-bridge and Chromium test runs.
 - **Audio was not captured acoustically on a device**, and battery drain / temperature were not measured on real hardware.
 - Screenshot 09 (Game Over) remains from the prior release build. Screenshots 10 and 11 were captured on the current release APK.
-- A physical phone (Pixel 10, `10.0.0.133:33837`) did not respond to `adb connect` (timeout); `adb mdns services` returned no entries.
+- The physical test phone did not respond to `adb connect` (timeout); `adb mdns services` returned no entries.
 - No AAB was built; the release APK uses the local test signing key.
-- The shared default emulator `emulator-5554` was concurrently driven by another process, so it was not used for the measurements.
+- The shared default emulator was concurrently driven by another process, so it was not used for the measurements.
 
 ## Post-audit cleanup
 

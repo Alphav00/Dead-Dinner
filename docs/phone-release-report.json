@@ -1,5 +1,5 @@
 {
-  "device": "emulator-5558",
+  "device": "Android emulator (isolated AVD)",
   "package": "com.deaddinner.game",
   "startedAt": "2026-12-17T02:16:05.490Z",
   "soakSeconds": 600,
@@ -281,9 +281,9 @@
     "Battery 100 percent / 25 C is fixed emulator test data; thermal status 0 and test sensor 30.8 C. These are not real drain or heat measurements.",
     "The emulator runs with -no-audio; audio unlock, decode and loops were verified on the current debug APK via the WebView bridge and in Chromium tests. No acoustic recording was made.",
     "Release has no debug bridge; JS console errors are not directly readable. Logcat scan: 0 crash-buffer matches and 0 main/system error matches.",
-    "Current build: release APK sha256 4c9bc44f64961caeb80851fbfee9523885b22858a59e9b337372f138928bc4e2 (6,055,611 bytes; JS assets/public/assets/index-0Mhuhqjp.js). The 10-minute soak, frame, memory and background-cycle numbers in this report were recorded on this current release APK on isolated emulator-5558 (AVD dead-dinner-verify).",
+    "Current build: release APK sha256 4c9bc44f64961caeb80851fbfee9523885b22858a59e9b337372f138928bc4e2 (6,055,611 bytes; JS assets/public/assets/index-0Mhuhqjp.js). The 10-minute soak, frame, memory and background-cycle numbers in this report were recorded on this current release APK on an isolated emulator (dedicated AVD).",
     "Warm start was measured manually after the soak because the script first HOME -> am start -W attempt right after the cold launch returned LaunchState UNKNOWN with no TotalTime; the manual HOME -> start returned HOT 151 ms TotalTime / 172 ms WaitTime. gates.warmStartMs uses that manual value.",
-    "Physical Pixel 10 (10.0.0.133:33837) did not respond to adb connect and adb mdns returned no services; all device results are from the emulator.",
+    "The physical test phone did not respond to adb connect and adb mdns returned no services; all device results are from the emulator.",
     "Screenshot 10 is mid-soak gameplay at t=120 s on the current release APK; screenshot 11 is the end-of-soak frame at t=600 s. Screenshot 09 (Game Over) remains from the prior release build.",
     "No AAB was built. The release APK is signed with the local test keystore via gitignored android/app/keystore.properties; replace that key before a store upload."
   ],
@@ -408,7 +408,7 @@
     "logErrors": 0
   },
   "finishedAt": "2026-12-17T02:27:06.458Z",
-  "environment": "dedicated emulator (AVD dead-dinner-verify, emulator-5558), Android 15 (API 35), 1080x2400, -no-window -no-audio -gpu swiftshader_indirect (software GPU), host CPU load high (post-run sample 100%)",
+  "environment": "dedicated emulator (isolated AVD), Android 15 (API 35), 1080x2400, -no-window -no-audio -gpu swiftshader_indirect (software GPU), host CPU load high (post-run sample 100%)",
   "inputMethod": "adb shell input swipe on stick zones + KEYCODE_ENTER retry every second cycle",
   "releaseApk": {
     "path": "android/app/build/outputs/apk/release/app-release.apk",

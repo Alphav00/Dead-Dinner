@@ -1,5 +1,5 @@
 {
-  "device": "emulator-5558",
+  "device": "Android emulator (isolated AVD)",
   "cycles": [
     {
       "cycle": 1,

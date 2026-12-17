@@ -1,0 +1,1916 @@
+{
+ "name": "Dead-Dinner First Kit",
+ "version": "1.0.0",
+ "runtimeRoot": "public/assets/kit",
+ "mastersRoot": "art-source/kit",
+ "style": {
+  "perspective": "overhead with slight 3/4 angle",
+  "look": "modern cartoon, thick plum outlines, rounded shapes, no gore",
+  "palette": {
+   "plum": "#2A1B3D",
+   "cream": "#F6E7C8",
+   "teal": "#2F8F8A",
+   "lime": "#9BE564",
+   "pumpkin": "#F28C28",
+   "cyan": "#38C6D9",
+   "cherry": "#E5484D",
+   "yellow": "#FFD166"
+  }
+ },
+ "grid": {
+  "tilePx": 64,
+  "characterCellPx": 96,
+  "feetAnchor": {
+   "x": 48,
+   "y": 80
+  },
+  "hitRadius": 14,
+  "directions": [
+   "down",
+   "down_right",
+   "right",
+   "up_right",
+   "up",
+   "up_left",
+   "left",
+   "down_left"
+  ]
+ },
+ "fps": {
+  "idle": 4,
+  "walk": 8,
+  "run": 12,
+  "attack": 12,
+  "hurt": 12,
+  "die": 12
+ },
+ "atlases": {
+  "hero": {
+   "image": "characters/hero.png",
+   "json": "characters/hero.json",
+   "frameCount": 76,
+   "page": {
+    "w": 1024,
+    "h": 1024
+   }
+  },
+  "zombie_basic": {
+   "image": "characters/zombie_basic.png",
+   "json": "characters/zombie_basic.json",
+   "frameCount": 86,
+   "page": {
+    "w": 1024,
+    "h": 1024
+   }
+  },
+  "zombie_runner": {
+   "image": "characters/zombie_runner.png",
+   "json": "characters/zombie_runner.json",
+   "frameCount": 86,
+   "page": {
+    "w": 1024,
+    "h": 1024
+   }
+  },
+  "tiles": {
+   "image": "diner/diner_tiles.png",
+   "json": "diner/diner_tiles.json",
+   "frameCount": 23,
+   "page": {
+    "w": 512,
+    "h": 512
+   }
+  },
+  "props": {
+   "image": "diner/diner_props.png",
+   "json": "diner/diner_props.json",
+   "frameCount": 11,
+   "page": {
+    "w": 1024,
+    "h": 512
+   }
+  },
+  "barricades": {
+   "image": "diner/barricades.png",
+   "json": "diner/barricades.json",
+   "frameCount": 6,
+   "page": {
+    "w": 512,
+    "h": 512
+   }
+  },
+  "fx": {
+   "image": "fx/fx_gameplay.png",
+   "json": "fx/fx_gameplay.json",
+   "frameCount": 42,
+   "page": {
+    "w": 512,
+    "h": 512
+   }
+  },
+  "ui": {
+   "image": "ui/ui_hud.png",
+   "json": "ui/ui_hud.json",
+   "frameCount": 20,
+   "page": {
+    "w": 512,
+    "h": 512
+   }
+  }
+ },
+ "characters": {
+  "hero": {
+   "atlas": "hero",
+   "frameSize": {
+    "w": 96,
+    "h": 96
+   },
+   "feetAnchor": {
+    "x": 48,
+    "y": 80
+   },
+   "hitRadius": 14,
+   "frameCount": 76,
+   "hurtFrames": true,
+   "fillFlash": "0xffffff",
+   "directions": [
+    "down",
+    "down_right",
+    "right",
+    "up_right",
+    "up",
+    "up_left",
+    "left",
+    "down_left"
+   ],
+   "animationKeys": [
+    "hero_idle_down",
+    "hero_run_down",
+    "hero_hurt_down",
+    "hero_idle_down_right",
+    "hero_run_down_right",
+    "hero_hurt_down_right",
+    "hero_idle_right",
+    "hero_run_right",
+    "hero_hurt_right",
+    "hero_idle_up_right",
+    "hero_run_up_right",
+    "hero_hurt_up_right",
+    "hero_idle_up",
+    "hero_run_up",
+    "hero_hurt_up",
+    "hero_idle_up_left",
+    "hero_run_up_left",
+    "hero_hurt_up_left",
+    "hero_idle_left",
+    "hero_run_left",
+    "hero_hurt_left",
+    "hero_idle_down_left",
+    "hero_run_down_left",
+    "hero_hurt_down_left",
+    "hero_down"
+   ],
+   "muzzlePoints": {
+    "down": {
+     "x": 8,
+     "y": -8
+    },
+    "down_right": {
+     "x": 24,
+     "y": -16
+    },
+    "right": {
+     "x": 28,
+     "y": -34
+    },
+    "up_right": {
+     "x": 22,
+     "y": -42
+    },
+    "up": {
+     "x": 12,
+     "y": -44
+    },
+    "up_left": {
+     "x": -12,
+     "y": -44
+    },
+    "left": {
+     "x": -28,
+     "y": -34
+    },
+    "down_left": {
+     "x": -24,
+     "y": -16
+    }
+   }
+  },
+  "zombie_basic": {
+   "atlas": "zombie_basic",
+   "frameSize": {
+    "w": 96,
+    "h": 96
+   },
+   "feetAnchor": {
+    "x": 48,
+    "y": 80
+   },
+   "hitRadius": 14,
+   "frameCount": 86,
+   "hurtFrames": false,
+   "fillFlash": "0xffffff",
+   "directions": [
+    "down",
+    "down_right",
+    "right",
+    "up_right",
+    "up",
+    "up_left",
+    "left",
+    "down_left"
+   ],
+   "animationKeys": [
+    "zombie_basic_walk_down",
+    "zombie_basic_attack_down",
+    "zombie_basic_walk_down_right",
+    "zombie_basic_attack_down_right",
+    "zombie_basic_walk_right",
+    "zombie_basic_attack_right",
+    "zombie_basic_walk_up_right",
+    "zombie_basic_attack_up_right",
+    "zombie_basic_walk_up",
+    "zombie_basic_attack_up",
+    "zombie_basic_walk_up_left",
+    "zombie_basic_attack_up_left",
+    "zombie_basic_walk_left",
+    "zombie_basic_attack_left",
+    "zombie_basic_walk_down_left",
+    "zombie_basic_attack_down_left",
+    "zombie_basic_die"
+   ]
+  },
+  "zombie_runner": {
+   "atlas": "zombie_runner",
+   "frameSize": {
+    "w": 96,
+    "h": 96
+   },
+   "feetAnchor": {
+    "x": 48,
+    "y": 80
+   },
+   "hitRadius": 14,
+   "frameCount": 86,
+   "hurtFrames": false,
+   "fillFlash": "0xffffff",
+   "directions": [
+    "down",
+    "down_right",
+    "right",
+    "up_right",
+    "up",
+    "up_left",
+    "left",
+    "down_left"
+   ],
+   "animationKeys": [
+    "zombie_runner_run_down",
+    "zombie_runner_attack_down",
+    "zombie_runner_run_down_right",
+    "zombie_runner_attack_down_right",
+    "zombie_runner_run_right",
+    "zombie_runner_attack_right",
+    "zombie_runner_run_up_right",
+    "zombie_runner_attack_up_right",
+    "zombie_runner_run_up",
+    "zombie_runner_attack_up",
+    "zombie_runner_run_up_left",
+    "zombie_runner_attack_up_left",
+    "zombie_runner_run_left",
+    "zombie_runner_attack_left",
+    "zombie_runner_run_down_left",
+    "zombie_runner_attack_down_left",
+    "zombie_runner_die"
+   ]
+  }
+ },
+ "tiles": {
+  "atlas": "tiles",
+  "tileSize": 64,
+  "frames": {
+   "floor_check_a": {
+    "w": 64,
+    "h": 64
+   },
+   "floor_check_b": {
+    "w": 64,
+    "h": 64
+   },
+   "floor_worn": {
+    "w": 64,
+    "h": 64
+   },
+   "floor_cracked": {
+    "w": 64,
+    "h": 64
+   },
+   "floor_spill": {
+    "w": 64,
+    "h": 64
+   },
+   "floor_mat": {
+    "w": 64,
+    "h": 64
+   },
+   "wall_top": {
+    "w": 64,
+    "h": 64
+   },
+   "wall_bottom": {
+    "w": 64,
+    "h": 64
+   },
+   "wall_left": {
+    "w": 64,
+    "h": 64
+   },
+   "wall_right": {
+    "w": 64,
+    "h": 64
+   },
+   "wall_corner_tl": {
+    "w": 64,
+    "h": 64
+   },
+   "wall_corner_tr": {
+    "w": 64,
+    "h": 64
+   },
+   "wall_corner_bl": {
+    "w": 64,
+    "h": 64
+   },
+   "wall_corner_br": {
+    "w": 64,
+    "h": 64
+   },
+   "door_left": {
+    "w": 64,
+    "h": 64
+   },
+   "door_right": {
+    "w": 64,
+    "h": 64
+   },
+   "window_left": {
+    "w": 64,
+    "h": 64
+   },
+   "window_right": {
+    "w": 64,
+    "h": 64
+   },
+   "decal_slime": {
+    "w": 64,
+    "h": 64
+   },
+   "decal_footprints": {
+    "w": 64,
+    "h": 64
+   },
+   "decal_fries": {
+    "w": 64,
+    "h": 64
+   },
+   "poster_a": {
+    "w": 64,
+    "h": 64
+   },
+   "poster_b": {
+    "w": 64,
+    "h": 64
+   }
+  }
+ },
+ "props": {
+  "atlas": "props",
+  "frames": {
+   "counter_left": {
+    "size": {
+     "w": 64,
+     "h": 96
+    },
+    "blocks": true,
+    "footprint": {
+     "x": 2,
+     "y": 38,
+     "w": 62,
+     "h": 52
+    }
+   },
+   "counter_mid": {
+    "size": {
+     "w": 128,
+     "h": 96
+    },
+    "blocks": true,
+    "footprint": {
+     "x": 0,
+     "y": 38,
+     "w": 128,
+     "h": 52
+    }
+   },
+   "counter_right": {
+    "size": {
+     "w": 64,
+     "h": 96
+    },
+    "blocks": true,
+    "footprint": {
+     "x": 0,
+     "y": 38,
+     "w": 62,
+     "h": 52
+    }
+   },
+   "table_a": {
+    "size": {
+     "w": 128,
+     "h": 96
+    },
+    "blocks": true,
+    "footprint": {
+     "x": 8,
+     "y": 12,
+     "w": 112,
+     "h": 50
+    }
+   },
+   "table_b": {
+    "size": {
+     "w": 128,
+     "h": 96
+    },
+    "blocks": true,
+    "footprint": {
+     "x": 8,
+     "y": 12,
+     "w": 112,
+     "h": 50
+    }
+   },
+   "jukebox": {
+    "size": {
+     "w": 80,
+     "h": 112
+    },
+    "blocks": true,
+    "footprint": {
+     "x": 10,
+     "y": 22,
+     "w": 60,
+     "h": 78
+    }
+   },
+   "pie_case": {
+    "size": {
+     "w": 96,
+     "h": 64
+    },
+    "blocks": true,
+    "footprint": {
+     "x": 14,
+     "y": 14,
+     "w": 68,
+     "h": 40
+    }
+   },
+   "neon_sign_a": {
+    "size": {
+     "w": 160,
+     "h": 64
+    },
+    "blocks": false,
+    "footprint": {
+     "x": 0,
+     "y": 0,
+     "w": 160,
+     "h": 64
+    }
+   },
+   "neon_sign_b": {
+    "size": {
+     "w": 160,
+     "h": 64
+    },
+    "blocks": false,
+    "footprint": {
+     "x": 0,
+     "y": 0,
+     "w": 160,
+     "h": 64
+    }
+   },
+   "neon_sign_c": {
+    "size": {
+     "w": 160,
+     "h": 64
+    },
+    "blocks": false,
+    "footprint": {
+     "x": 0,
+     "y": 0,
+     "w": 160,
+     "h": 64
+    }
+   },
+   "neon_sign_d": {
+    "size": {
+     "w": 160,
+     "h": 64
+    },
+    "blocks": false,
+    "footprint": {
+     "x": 0,
+     "y": 0,
+     "w": 160,
+     "h": 64
+    }
+   }
+  }
+ },
+ "barricades": {
+  "atlas": "barricades",
+  "frameSize": {
+   "w": 64,
+   "h": 96
+  },
+  "frames": {
+   "barricade_left_intact": {
+    "w": 64,
+    "h": 96
+   },
+   "barricade_left_cracked": {
+    "w": 64,
+    "h": 96
+   },
+   "barricade_left_nearly_broken": {
+    "w": 64,
+    "h": 96
+   },
+   "barricade_right_intact": {
+    "w": 64,
+    "h": 96
+   },
+   "barricade_right_cracked": {
+    "w": 64,
+    "h": 96
+   },
+   "barricade_right_nearly_broken": {
+    "w": 64,
+    "h": 96
+   }
+  },
+  "states": [
+   "intact",
+   "cracked",
+   "nearly_broken"
+  ],
+  "sides": [
+   "left",
+   "right"
+  ]
+ },
+ "fx": {
+  "atlas": "fx",
+  "frames": {
+   "bolt": {
+    "w": 24,
+    "h": 24
+   },
+   "muzzle_flash_0": {
+    "w": 48,
+    "h": 48
+   },
+   "hit_splat_0": {
+    "w": 48,
+    "h": 48
+   },
+   "hit_stars_0": {
+    "w": 32,
+    "h": 32
+   },
+   "footstep_dust_0": {
+    "w": 32,
+    "h": 32
+   },
+   "muzzle_flash_1": {
+    "w": 48,
+    "h": 48
+   },
+   "hit_splat_1": {
+    "w": 48,
+    "h": 48
+   },
+   "hit_stars_1": {
+    "w": 32,
+    "h": 32
+   },
+   "footstep_dust_1": {
+    "w": 32,
+    "h": 32
+   },
+   "muzzle_flash_2": {
+    "w": 48,
+    "h": 48
+   },
+   "hit_splat_2": {
+    "w": 48,
+    "h": 48
+   },
+   "hit_stars_2": {
+    "w": 32,
+    "h": 32
+   },
+   "footstep_dust_2": {
+    "w": 32,
+    "h": 32
+   },
+   "muzzle_flash_3": {
+    "w": 48,
+    "h": 48
+   },
+   "hit_splat_3": {
+    "w": 48,
+    "h": 48
+   },
+   "hit_stars_3": {
+    "w": 32,
+    "h": 32
+   },
+   "footstep_dust_3": {
+    "w": 32,
+    "h": 32
+   },
+   "goo_burst_0": {
+    "w": 64,
+    "h": 64
+   },
+   "goo_burst_1": {
+    "w": 64,
+    "h": 64
+   },
+   "goo_burst_2": {
+    "w": 64,
+    "h": 64
+   },
+   "goo_burst_3": {
+    "w": 64,
+    "h": 64
+   },
+   "goo_burst_4": {
+    "w": 64,
+    "h": 64
+   },
+   "goo_burst_5": {
+    "w": 64,
+    "h": 64
+   },
+   "goo_burst_6": {
+    "w": 64,
+    "h": 64
+   },
+   "goo_burst_7": {
+    "w": 64,
+    "h": 64
+   },
+   "spawn_puff_0": {
+    "w": 64,
+    "h": 64
+   },
+   "spawn_puff_1": {
+    "w": 64,
+    "h": 64
+   },
+   "spawn_puff_2": {
+    "w": 64,
+    "h": 64
+   },
+   "spawn_puff_3": {
+    "w": 64,
+    "h": 64
+   },
+   "spawn_puff_4": {
+    "w": 64,
+    "h": 64
+   },
+   "board_splinters_0": {
+    "w": 64,
+    "h": 64
+   },
+   "board_splinters_1": {
+    "w": 64,
+    "h": 64
+   },
+   "board_splinters_2": {
+    "w": 64,
+    "h": 64
+   },
+   "board_splinters_3": {
+    "w": 64,
+    "h": 64
+   },
+   "board_splinters_4": {
+    "w": 64,
+    "h": 64
+   },
+   "board_splinters_5": {
+    "w": 64,
+    "h": 64
+   },
+   "goo_bit_0": {
+    "w": 12,
+    "h": 12
+   },
+   "star_bit_0": {
+    "w": 12,
+    "h": 12
+   },
+   "goo_bit_1": {
+    "w": 12,
+    "h": 12
+   },
+   "star_bit_1": {
+    "w": 12,
+    "h": 12
+   },
+   "goo_bit_2": {
+    "w": 12,
+    "h": 12
+   },
+   "star_bit_2": {
+    "w": 12,
+    "h": 12
+   }
+  },
+  "animations": {
+   "bolt": {
+    "frames": [
+     "bolt"
+    ],
+    "fps": 0,
+    "repeat": 0
+   },
+   "muzzle_flash": {
+    "frames": [
+     "muzzle_flash_0",
+     "muzzle_flash_1",
+     "muzzle_flash_2",
+     "muzzle_flash_3"
+    ],
+    "fps": 24,
+    "repeat": 0
+   },
+   "hit_splat": {
+    "frames": [
+     "hit_splat_0",
+     "hit_splat_1",
+     "hit_splat_2",
+     "hit_splat_3"
+    ],
+    "fps": 24,
+    "repeat": 0
+   },
+   "goo_burst": {
+    "frames": [
+     "goo_burst_0",
+     "goo_burst_1",
+     "goo_burst_2",
+     "goo_burst_3",
+     "goo_burst_4",
+     "goo_burst_5",
+     "goo_burst_6",
+     "goo_burst_7"
+    ],
+    "fps": 20,
+    "repeat": 0
+   },
+   "hit_stars": {
+    "frames": [
+     "hit_stars_0",
+     "hit_stars_1",
+     "hit_stars_2",
+     "hit_stars_3"
+    ],
+    "fps": 16,
+    "repeat": 0
+   },
+   "footstep_dust": {
+    "frames": [
+     "footstep_dust_0",
+     "footstep_dust_1",
+     "footstep_dust_2",
+     "footstep_dust_3"
+    ],
+    "fps": 16,
+    "repeat": 0
+   },
+   "spawn_puff": {
+    "frames": [
+     "spawn_puff_0",
+     "spawn_puff_1",
+     "spawn_puff_2",
+     "spawn_puff_3",
+     "spawn_puff_4"
+    ],
+    "fps": 14,
+    "repeat": 0
+   },
+   "board_splinters": {
+    "frames": [
+     "board_splinters_0",
+     "board_splinters_1",
+     "board_splinters_2",
+     "board_splinters_3",
+     "board_splinters_4",
+     "board_splinters_5"
+    ],
+    "fps": 20,
+    "repeat": 0
+   },
+   "goo_bit": {
+    "frames": [
+     "goo_bit_0",
+     "goo_bit_1",
+     "goo_bit_2"
+    ],
+    "fps": 12,
+    "repeat": 0
+   },
+   "star_bit": {
+    "frames": [
+     "star_bit_0",
+     "star_bit_1",
+     "star_bit_2"
+    ],
+    "fps": 12,
+    "repeat": 0
+   }
+  }
+ },
+ "ui": {
+  "atlas": "ui",
+  "frames": {
+   "panel_cream": {
+    "w": 64,
+    "h": 64,
+    "nineSlice": {
+     "left": 24,
+     "right": 24,
+     "top": 24,
+     "bottom": 24
+    },
+    "contentRect": null
+   },
+   "panel_dark": {
+    "w": 64,
+    "h": 64,
+    "nineSlice": {
+     "left": 24,
+     "right": 24,
+     "top": 24,
+     "bottom": 24
+    },
+    "contentRect": null
+   },
+   "button_idle": {
+    "w": 64,
+    "h": 64,
+    "nineSlice": {
+     "left": 20,
+     "right": 20,
+     "top": 20,
+     "bottom": 20
+    },
+    "contentRect": null
+   },
+   "button_pressed": {
+    "w": 64,
+    "h": 64,
+    "nineSlice": {
+     "left": 20,
+     "right": 20,
+     "top": 20,
+     "bottom": 20
+    },
+    "contentRect": null
+   },
+   "button_disabled": {
+    "w": 64,
+    "h": 64,
+    "nineSlice": {
+     "left": 20,
+     "right": 20,
+     "top": 20,
+     "bottom": 20
+    },
+    "contentRect": null
+   },
+   "health_frame": {
+    "w": 128,
+    "h": 32,
+    "nineSlice": {
+     "left": 16,
+     "right": 16,
+     "top": 12,
+     "bottom": 12
+    },
+    "contentRect": {
+     "x": 8,
+     "y": 8,
+     "w": 112,
+     "h": 16
+    }
+   },
+   "health_fill_green": {
+    "w": 64,
+    "h": 16,
+    "nineSlice": {
+     "left": 8,
+     "right": 8,
+     "top": 6,
+     "bottom": 6
+    },
+    "contentRect": null
+   },
+   "health_fill_yellow": {
+    "w": 64,
+    "h": 16,
+    "nineSlice": {
+     "left": 8,
+     "right": 8,
+     "top": 6,
+     "bottom": 6
+    },
+    "contentRect": null
+   },
+   "health_fill_red": {
+    "w": 64,
+    "h": 16,
+    "nineSlice": {
+     "left": 8,
+     "right": 8,
+     "top": 6,
+     "bottom": 6
+    },
+    "contentRect": null
+   },
+   "credit_badge": {
+    "w": 128,
+    "h": 40,
+    "nineSlice": {
+     "left": 40,
+     "right": 16,
+     "top": 10,
+     "bottom": 10
+    },
+    "contentRect": {
+     "x": 42,
+     "y": 8,
+     "w": 76,
+     "h": 24
+    }
+   },
+   "wave_banner": {
+    "w": 256,
+    "h": 64,
+    "nineSlice": {
+     "left": 46,
+     "right": 46,
+     "top": 16,
+     "bottom": 16
+    },
+    "contentRect": {
+     "x": 56,
+     "y": 14,
+     "w": 144,
+     "h": 36
+    }
+   },
+   "joystick_base": {
+    "w": 160,
+    "h": 160,
+    "nineSlice": null,
+    "contentRect": null
+   },
+   "joystick_thumb": {
+    "w": 72,
+    "h": 72,
+    "nineSlice": null,
+    "contentRect": null
+   },
+   "round_button_idle": {
+    "w": 88,
+    "h": 88,
+    "nineSlice": null,
+    "contentRect": {
+     "x": 14,
+     "y": 13,
+     "w": 60,
+     "h": 60
+    }
+   },
+   "round_button_pressed": {
+    "w": 88,
+    "h": 88,
+    "nineSlice": null,
+    "contentRect": {
+     "x": 14,
+     "y": 15,
+     "w": 60,
+     "h": 60
+    }
+   },
+   "icon_coin": {
+    "w": 24,
+    "h": 24,
+    "nineSlice": null,
+    "contentRect": null
+   },
+   "icon_heart": {
+    "w": 24,
+    "h": 24,
+    "nineSlice": null,
+    "contentRect": null
+   },
+   "icon_hammer": {
+    "w": 24,
+    "h": 24,
+    "nineSlice": null,
+    "contentRect": null
+   },
+   "icon_pause": {
+    "w": 40,
+    "h": 40,
+    "nineSlice": null,
+    "contentRect": null
+   },
+   "icon_restart": {
+    "w": 40,
+    "h": 40,
+    "nineSlice": null,
+    "contentRect": null
+   }
+  }
+ },
+ "fonts": {
+  "display": {
+   "family": "Bangers",
+   "file": "ui/fonts/Bangers-Regular.woff2",
+   "license": "ui/fonts/OFL-Bangers.txt",
+   "licenseName": "SIL Open Font License 1.1"
+  },
+  "body": {
+   "family": "Nunito",
+   "weight": 700,
+   "file": "ui/fonts/Nunito-Bold.woff2",
+   "license": "ui/fonts/OFL-Nunito.txt",
+   "licenseName": "SIL Open Font License 1.1"
+  }
+ },
+ "audio": {
+  "index": "audio/audio.json"
+ },
+ "legacyKeys": {
+  "player": {
+   "sheet": "hero",
+   "frame": "hero_idle_down_0",
+   "kind": "character"
+  },
+  "zombie": {
+   "sheet": "zombie_basic",
+   "frame": "zombie_basic_walk_down_0",
+   "kind": "character"
+  },
+  "zombie_runner": {
+   "sheet": "zombie_runner",
+   "frame": "zombie_runner_run_down_0",
+   "kind": "character"
+  },
+  "bullet": {
+   "sheet": "fx",
+   "frame": "bolt",
+   "kind": "fx"
+  },
+  "joystick_base": {
+   "sheet": "ui",
+   "frame": "joystick_base",
+   "kind": "ui"
+  },
+  "joystick_thumb": {
+   "sheet": "ui",
+   "frame": "joystick_thumb",
+   "kind": "ui"
+  },
+  "board_up": {
+   "sheet": "barricades",
+   "frame": "barricade_left_intact",
+   "kind": "prop"
+  },
+  "particle_green": {
+   "sheet": "fx",
+   "frame": "goo_bit_0",
+   "kind": "fx"
+  },
+  "particle_red": {
+   "sheet": "fx",
+   "frame": "hit_splat_0",
+   "kind": "fx"
+  },
+  "floor_tile": {
+   "sheet": "tiles",
+   "frame": "floor_check_a",
+   "kind": "tile"
+  },
+  "wall_segment": {
+   "sheet": "tiles",
+   "frame": "wall_top",
+   "kind": "tile"
+  },
+  "spawn_marker": {
+   "kind": "entry",
+   "sheet": "tiles",
+   "frames": [
+    "door_left",
+    "door_right",
+    "window_left",
+    "window_right"
+   ]
+  },
+  "rect_counter": {
+   "kind": "propRow",
+   "sheet": "props",
+   "frames": [
+    "counter_left",
+    "counter_mid",
+    "counter_right"
+   ]
+  },
+  "rect_table": {
+   "kind": "propRow",
+   "sheet": "props",
+   "frames": [
+    "table_a",
+    "table_b"
+   ]
+  },
+  "hud_health_bg": {
+   "sheet": "ui",
+   "frame": "health_frame",
+   "kind": "ui"
+  },
+  "hud_health_fill": {
+   "sheet": "ui",
+   "frame": "health_fill_green",
+   "kind": "ui"
+  },
+  "hud_credits": {
+   "sheet": "ui",
+   "frame": "credit_badge",
+   "kind": "ui"
+  },
+  "hud_wave": {
+   "sheet": "ui",
+   "frame": "wave_banner",
+   "kind": "ui"
+  },
+  "hud_prompt": {
+   "sheet": "ui",
+   "frame": "button_idle",
+   "kind": "ui"
+  }
+ },
+ "animations": [
+  {
+   "key": "hero_idle_down",
+   "sheet": "hero",
+   "frames": [
+    "hero_idle_down_0",
+    "hero_idle_down_1"
+   ],
+   "frameRate": 4,
+   "repeat": -1
+  },
+  {
+   "key": "hero_run_down",
+   "sheet": "hero",
+   "frames": [
+    "hero_run_down_0",
+    "hero_run_down_1",
+    "hero_run_down_2",
+    "hero_run_down_3",
+    "hero_run_down_4",
+    "hero_run_down_5"
+   ],
+   "frameRate": 12,
+   "repeat": -1
+  },
+  {
+   "key": "hero_hurt_down",
+   "sheet": "hero",
+   "frames": [
+    "hero_hurt_down_0"
+   ],
+   "frameRate": 12,
+   "repeat": 0
+  },
+  {
+   "key": "hero_idle_down_right",
+   "sheet": "hero",
+   "frames": [
+    "hero_idle_down_right_0",
+    "hero_idle_down_right_1"
+   ],
+   "frameRate": 4,
+   "repeat": -1
+  },
+  {
+   "key": "hero_run_down_right",
+   "sheet": "hero",
+   "frames": [
+    "hero_run_down_right_0",
+    "hero_run_down_right_1",
+    "hero_run_down_right_2",
+    "hero_run_down_right_3",
+    "hero_run_down_right_4",
+    "hero_run_down_right_5"
+   ],
+   "frameRate": 12,
+   "repeat": -1
+  },
+  {
+   "key": "hero_hurt_down_right",
+   "sheet": "hero",
+   "frames": [
+    "hero_hurt_down_right_0"
+   ],
+   "frameRate": 12,
+   "repeat": 0
+  },
+  {
+   "key": "hero_idle_right",
+   "sheet": "hero",
+   "frames": [
+    "hero_idle_right_0",
+    "hero_idle_right_1"
+   ],
+   "frameRate": 4,
+   "repeat": -1
+  },
+  {
+   "key": "hero_run_right",
+   "sheet": "hero",
+   "frames": [
+    "hero_run_right_0",
+    "hero_run_right_1",
+    "hero_run_right_2",
+    "hero_run_right_3",
+    "hero_run_right_4",
+    "hero_run_right_5"
+   ],
+   "frameRate": 12,
+   "repeat": -1
+  },
+  {
+   "key": "hero_hurt_right",
+   "sheet": "hero",
+   "frames": [
+    "hero_hurt_right_0"
+   ],
+   "frameRate": 12,
+   "repeat": 0
+  },
+  {
+   "key": "hero_idle_up_right",
+   "sheet": "hero",
+   "frames": [
+    "hero_idle_up_right_0",
+    "hero_idle_up_right_1"
+   ],
+   "frameRate": 4,
+   "repeat": -1
+  },
+  {
+   "key": "hero_run_up_right",
+   "sheet": "hero",
+   "frames": [
+    "hero_run_up_right_0",
+    "hero_run_up_right_1",
+    "hero_run_up_right_2",
+    "hero_run_up_right_3",
+    "hero_run_up_right_4",
+    "hero_run_up_right_5"
+   ],
+   "frameRate": 12,
+   "repeat": -1
+  },
+  {
+   "key": "hero_hurt_up_right",
+   "sheet": "hero",
+   "frames": [
+    "hero_hurt_up_right_0"
+   ],
+   "frameRate": 12,
+   "repeat": 0
+  },
+  {
+   "key": "hero_idle_up",
+   "sheet": "hero",
+   "frames": [
+    "hero_idle_up_0",
+    "hero_idle_up_1"
+   ],
+   "frameRate": 4,
+   "repeat": -1
+  },
+  {
+   "key": "hero_run_up",
+   "sheet": "hero",
+   "frames": [
+    "hero_run_up_0",
+    "hero_run_up_1",
+    "hero_run_up_2",
+    "hero_run_up_3",
+    "hero_run_up_4",
+    "hero_run_up_5"
+   ],
+   "frameRate": 12,
+   "repeat": -1
+  },
+  {
+   "key": "hero_hurt_up",
+   "sheet": "hero",
+   "frames": [
+    "hero_hurt_up_0"
+   ],
+   "frameRate": 12,
+   "repeat": 0
+  },
+  {
+   "key": "hero_idle_up_left",
+   "sheet": "hero",
+   "frames": [
+    "hero_idle_up_left_0",
+    "hero_idle_up_left_1"
+   ],
+   "frameRate": 4,
+   "repeat": -1
+  },
+  {
+   "key": "hero_run_up_left",
+   "sheet": "hero",
+   "frames": [
+    "hero_run_up_left_0",
+    "hero_run_up_left_1",
+    "hero_run_up_left_2",
+    "hero_run_up_left_3",
+    "hero_run_up_left_4",
+    "hero_run_up_left_5"
+   ],
+   "frameRate": 12,
+   "repeat": -1
+  },
+  {
+   "key": "hero_hurt_up_left",
+   "sheet": "hero",
+   "frames": [
+    "hero_hurt_up_left_0"
+   ],
+   "frameRate": 12,
+   "repeat": 0
+  },
+  {
+   "key": "hero_idle_left",
+   "sheet": "hero",
+   "frames": [
+    "hero_idle_left_0",
+    "hero_idle_left_1"
+   ],
+   "frameRate": 4,
+   "repeat": -1
+  },
+  {
+   "key": "hero_run_left",
+   "sheet": "hero",
+   "frames": [
+    "hero_run_left_0",
+    "hero_run_left_1",
+    "hero_run_left_2",
+    "hero_run_left_3",
+    "hero_run_left_4",
+    "hero_run_left_5"
+   ],
+   "frameRate": 12,
+   "repeat": -1
+  },
+  {
+   "key": "hero_hurt_left",
+   "sheet": "hero",
+   "frames": [
+    "hero_hurt_left_0"
+   ],
+   "frameRate": 12,
+   "repeat": 0
+  },
+  {
+   "key": "hero_idle_down_left",
+   "sheet": "hero",
+   "frames": [
+    "hero_idle_down_left_0",
+    "hero_idle_down_left_1"
+   ],
+   "frameRate": 4,
+   "repeat": -1
+  },
+  {
+   "key": "hero_run_down_left",
+   "sheet": "hero",
+   "frames": [
+    "hero_run_down_left_0",
+    "hero_run_down_left_1",
+    "hero_run_down_left_2",
+    "hero_run_down_left_3",
+    "hero_run_down_left_4",
+    "hero_run_down_left_5"
+   ],
+   "frameRate": 12,
+   "repeat": -1
+  },
+  {
+   "key": "hero_hurt_down_left",
+   "sheet": "hero",
+   "frames": [
+    "hero_hurt_down_left_0"
+   ],
+   "frameRate": 12,
+   "repeat": 0
+  },
+  {
+   "key": "hero_down",
+   "sheet": "hero",
+   "frames": [
+    "hero_down_0",
+    "hero_down_1",
+    "hero_down_2",
+    "hero_down_3"
+   ],
+   "frameRate": 12,
+   "repeat": 0
+  },
+  {
+   "key": "zombie_basic_walk_down",
+   "sheet": "zombie_basic",
+   "frames": [
+    "zombie_basic_walk_down_0",
+    "zombie_basic_walk_down_1",
+    "zombie_basic_walk_down_2",
+    "zombie_basic_walk_down_3",
+    "zombie_basic_walk_down_4",
+    "zombie_basic_walk_down_5"
+   ],
+   "frameRate": 8,
+   "repeat": -1
+  },
+  {
+   "key": "zombie_basic_attack_down",
+   "sheet": "zombie_basic",
+   "frames": [
+    "zombie_basic_attack_down_0",
+    "zombie_basic_attack_down_1",
+    "zombie_basic_attack_down_2",
+    "zombie_basic_attack_down_3"
+   ],
+   "frameRate": 12,
+   "repeat": -1
+  },
+  {
+   "key": "zombie_basic_walk_down_right",
+   "sheet": "zombie_basic",
+   "frames": [
+    "zombie_basic_walk_down_right_0",
+    "zombie_basic_walk_down_right_1",
+    "zombie_basic_walk_down_right_2",
+    "zombie_basic_walk_down_right_3",
+    "zombie_basic_walk_down_right_4",
+    "zombie_basic_walk_down_right_5"
+   ],
+   "frameRate": 8,
+   "repeat": -1
+  },
+  {
+   "key": "zombie_basic_attack_down_right",
+   "sheet": "zombie_basic",
+   "frames": [
+    "zombie_basic_attack_down_right_0",
+    "zombie_basic_attack_down_right_1",
+    "zombie_basic_attack_down_right_2",
+    "zombie_basic_attack_down_right_3"
+   ],
+   "frameRate": 12,
+   "repeat": -1
+  },
+  {
+   "key": "zombie_basic_walk_right",
+   "sheet": "zombie_basic",
+   "frames": [
+    "zombie_basic_walk_right_0",
+    "zombie_basic_walk_right_1",
+    "zombie_basic_walk_right_2",
+    "zombie_basic_walk_right_3",
+    "zombie_basic_walk_right_4",
+    "zombie_basic_walk_right_5"
+   ],
+   "frameRate": 8,
+   "repeat": -1
+  },
+  {
+   "key": "zombie_basic_attack_right",
+   "sheet": "zombie_basic",
+   "frames": [
+    "zombie_basic_attack_right_0",
+    "zombie_basic_attack_right_1",
+    "zombie_basic_attack_right_2",
+    "zombie_basic_attack_right_3"
+   ],
+   "frameRate": 12,
+   "repeat": -1
+  },
+  {
+   "key": "zombie_basic_walk_up_right",
+   "sheet": "zombie_basic",
+   "frames": [
+    "zombie_basic_walk_up_right_0",
+    "zombie_basic_walk_up_right_1",
+    "zombie_basic_walk_up_right_2",
+    "zombie_basic_walk_up_right_3",
+    "zombie_basic_walk_up_right_4",
+    "zombie_basic_walk_up_right_5"
+   ],
+   "frameRate": 8,
+   "repeat": -1
+  },
+  {
+   "key": "zombie_basic_attack_up_right",
+   "sheet": "zombie_basic",
+   "frames": [
+    "zombie_basic_attack_up_right_0",
+    "zombie_basic_attack_up_right_1",
+    "zombie_basic_attack_up_right_2",
+    "zombie_basic_attack_up_right_3"
+   ],
+   "frameRate": 12,
+   "repeat": -1
+  },
+  {
+   "key": "zombie_basic_walk_up",
+   "sheet": "zombie_basic",
+   "frames": [
+    "zombie_basic_walk_up_0",
+    "zombie_basic_walk_up_1",
+    "zombie_basic_walk_up_2",
+    "zombie_basic_walk_up_3",
+    "zombie_basic_walk_up_4",
+    "zombie_basic_walk_up_5"
+   ],
+   "frameRate": 8,
+   "repeat": -1
+  },
+  {
+   "key": "zombie_basic_attack_up",
+   "sheet": "zombie_basic",
+   "frames": [
+    "zombie_basic_attack_up_0",
+    "zombie_basic_attack_up_1",
+    "zombie_basic_attack_up_2",
+    "zombie_basic_attack_up_3"
+   ],
+   "frameRate": 12,
+   "repeat": -1
+  },
+  {
+   "key": "zombie_basic_walk_up_left",
+   "sheet": "zombie_basic",
+   "frames": [
+    "zombie_basic_walk_up_left_0",
+    "zombie_basic_walk_up_left_1",
+    "zombie_basic_walk_up_left_2",
+    "zombie_basic_walk_up_left_3",
+    "zombie_basic_walk_up_left_4",
+    "zombie_basic_walk_up_left_5"
+   ],
+   "frameRate": 8,
+   "repeat": -1
+  },
+  {
+   "key": "zombie_basic_attack_up_left",
+   "sheet": "zombie_basic",
+   "frames": [
+    "zombie_basic_attack_up_left_0",
+    "zombie_basic_attack_up_left_1",
+    "zombie_basic_attack_up_left_2",
+    "zombie_basic_attack_up_left_3"
+   ],
+   "frameRate": 12,
+   "repeat": -1
+  },
+  {
+   "key": "zombie_basic_walk_left",
+   "sheet": "zombie_basic",
+   "frames": [
+    "zombie_basic_walk_left_0",
+    "zombie_basic_walk_left_1",
+    "zombie_basic_walk_left_2",
+    "zombie_basic_walk_left_3",
+    "zombie_basic_walk_left_4",
+    "zombie_basic_walk_left_5"
+   ],
+   "frameRate": 8,
+   "repeat": -1
+  },
+  {
+   "key": "zombie_basic_attack_left",
+   "sheet": "zombie_basic",
+   "frames": [
+    "zombie_basic_attack_left_0",
+    "zombie_basic_attack_left_1",
+    "zombie_basic_attack_left_2",
+    "zombie_basic_attack_left_3"
+   ],
+   "frameRate": 12,
+   "repeat": -1
+  },
+  {
+   "key": "zombie_basic_walk_down_left",
+   "sheet": "zombie_basic",
+   "frames": [
+    "zombie_basic_walk_down_left_0",
+    "zombie_basic_walk_down_left_1",
+    "zombie_basic_walk_down_left_2",
+    "zombie_basic_walk_down_left_3",
+    "zombie_basic_walk_down_left_4",
+    "zombie_basic_walk_down_left_5"
+   ],
+   "frameRate": 8,
+   "repeat": -1
+  },
+  {
+   "key": "zombie_basic_attack_down_left",
+   "sheet": "zombie_basic",
+   "frames": [
+    "zombie_basic_attack_down_left_0",
+    "zombie_basic_attack_down_left_1",
+    "zombie_basic_attack_down_left_2",
+    "zombie_basic_attack_down_left_3"
+   ],
+   "frameRate": 12,
+   "repeat": -1
+  },
+  {
+   "key": "zombie_basic_die",
+   "sheet": "zombie_basic",
+   "frames": [
+    "zombie_basic_die_0",
+    "zombie_basic_die_1",
+    "zombie_basic_die_2",
+    "zombie_basic_die_3",
+    "zombie_basic_die_4",
+    "zombie_basic_die_5"
+   ],
+   "frameRate": 12,
+   "repeat": 0
+  },
+  {
+   "key": "zombie_runner_run_down",
+   "sheet": "zombie_runner",
+   "frames": [
+    "zombie_runner_run_down_0",
+    "zombie_runner_run_down_1",
+    "zombie_runner_run_down_2",
+    "zombie_runner_run_down_3",
+    "zombie_runner_run_down_4",
+    "zombie_runner_run_down_5"
+   ],
+   "frameRate": 12,
+   "repeat": -1
+  },
+  {
+   "key": "zombie_runner_attack_down",
+   "sheet": "zombie_runner",
+   "frames": [
+    "zombie_runner_attack_down_0",
+    "zombie_runner_attack_down_1",
+    "zombie_runner_attack_down_2",
+    "zombie_runner_attack_down_3"
+   ],
+   "frameRate": 12,
+   "repeat": -1
+  },
+  {
+   "key": "zombie_runner_run_down_right",
+   "sheet": "zombie_runner",
+   "frames": [
+    "zombie_runner_run_down_right_0",
+    "zombie_runner_run_down_right_1",
+    "zombie_runner_run_down_right_2",
+    "zombie_runner_run_down_right_3",
+    "zombie_runner_run_down_right_4",
+    "zombie_runner_run_down_right_5"
+   ],
+   "frameRate": 12,
+   "repeat": -1
+  },
+  {
+   "key": "zombie_runner_attack_down_right",
+   "sheet": "zombie_runner",
+   "frames": [
+    "zombie_runner_attack_down_right_0",
+    "zombie_runner_attack_down_right_1",
+    "zombie_runner_attack_down_right_2",
+    "zombie_runner_attack_down_right_3"
+   ],
+   "frameRate": 12,
+   "repeat": -1
+  },
+  {
+   "key": "zombie_runner_run_right",
+   "sheet": "zombie_runner",
+   "frames": [
+    "zombie_runner_run_right_0",
+    "zombie_runner_run_right_1",
+    "zombie_runner_run_right_2",
+    "zombie_runner_run_right_3",
+    "zombie_runner_run_right_4",
+    "zombie_runner_run_right_5"
+   ],
+   "frameRate": 12,
+   "repeat": -1
+  },
+  {
+   "key": "zombie_runner_attack_right",
+   "sheet": "zombie_runner",
+   "frames": [
+    "zombie_runner_attack_right_0",
+    "zombie_runner_attack_right_1",
+    "zombie_runner_attack_right_2",
+    "zombie_runner_attack_right_3"
+   ],
+   "frameRate": 12,
+   "repeat": -1
+  },
+  {
+   "key": "zombie_runner_run_up_right",
+   "sheet": "zombie_runner",
+   "frames": [
+    "zombie_runner_run_up_right_0",
+    "zombie_runner_run_up_right_1",
+    "zombie_runner_run_up_right_2",
+    "zombie_runner_run_up_right_3",
+    "zombie_runner_run_up_right_4",
+    "zombie_runner_run_up_right_5"
+   ],
+   "frameRate": 12,
+   "repeat": -1
+  },
+  {
+   "key": "zombie_runner_attack_up_right",
+   "sheet": "zombie_runner",
+   "frames": [
+    "zombie_runner_attack_up_right_0",
+    "zombie_runner_attack_up_right_1",
+    "zombie_runner_attack_up_right_2",
+    "zombie_runner_attack_up_right_3"
+   ],
+   "frameRate": 12,
+   "repeat": -1
+  },
+  {
+   "key": "zombie_runner_run_up",
+   "sheet": "zombie_runner",
+   "frames": [
+    "zombie_runner_run_up_0",
+    "zombie_runner_run_up_1",
+    "zombie_runner_run_up_2",
+    "zombie_runner_run_up_3",
+    "zombie_runner_run_up_4",
+    "zombie_runner_run_up_5"
+   ],
+   "frameRate": 12,
+   "repeat": -1
+  },
+  {
+   "key": "zombie_runner_attack_up",
+   "sheet": "zombie_runner",
+   "frames": [
+    "zombie_runner_attack_up_0",
+    "zombie_runner_attack_up_1",
+    "zombie_runner_attack_up_2",
+    "zombie_runner_attack_up_3"
+   ],
+   "frameRate": 12,
+   "repeat": -1
+  },
+  {
+   "key": "zombie_runner_run_up_left",
+   "sheet": "zombie_runner",
+   "frames": [
+    "zombie_runner_run_up_left_0",
+    "zombie_runner_run_up_left_1",
+    "zombie_runner_run_up_left_2",
+    "zombie_runner_run_up_left_3",
+    "zombie_runner_run_up_left_4",
+    "zombie_runner_run_up_left_5"
+   ],
+   "frameRate": 12,
+   "repeat": -1
+  },
+  {
+   "key": "zombie_runner_attack_up_left",
+   "sheet": "zombie_runner",
+   "frames": [
+    "zombie_runner_attack_up_left_0",
+    "zombie_runner_attack_up_left_1",
+    "zombie_runner_attack_up_left_2",
+    "zombie_runner_attack_up_left_3"
+   ],
+   "frameRate": 12,
+   "repeat": -1
+  },
+  {
+   "key": "zombie_runner_run_left",
+   "sheet": "zombie_runner",
+   "frames": [
+    "zombie_runner_run_left_0",
+    "zombie_runner_run_left_1",
+    "zombie_runner_run_left_2",
+    "zombie_runner_run_left_3",
+    "zombie_runner_run_left_4",
+    "zombie_runner_run_left_5"
+   ],
+   "frameRate": 12,
+   "repeat": -1
+  },
+  {
+   "key": "zombie_runner_attack_left",
+   "sheet": "zombie_runner",
+   "frames": [
+    "zombie_runner_attack_left_0",
+    "zombie_runner_attack_left_1",
+    "zombie_runner_attack_left_2",
+    "zombie_runner_attack_left_3"
+   ],
+   "frameRate": 12,
+   "repeat": -1
+  },
+  {
+   "key": "zombie_runner_run_down_left",
+   "sheet": "zombie_runner",
+   "frames": [
+    "zombie_runner_run_down_left_0",
+    "zombie_runner_run_down_left_1",
+    "zombie_runner_run_down_left_2",
+    "zombie_runner_run_down_left_3",
+    "zombie_runner_run_down_left_4",
+    "zombie_runner_run_down_left_5"
+   ],
+   "frameRate": 12,
+   "repeat": -1
+  },
+  {
+   "key": "zombie_runner_attack_down_left",
+   "sheet": "zombie_runner",
+   "frames": [
+    "zombie_runner_attack_down_left_0",
+    "zombie_runner_attack_down_left_1",
+    "zombie_runner_attack_down_left_2",
+    "zombie_runner_attack_down_left_3"
+   ],
+   "frameRate": 12,
+   "repeat": -1
+  },
+  {
+   "key": "zombie_runner_die",
+   "sheet": "zombie_runner",
+   "frames": [
+    "zombie_runner_die_0",
+    "zombie_runner_die_1",
+    "zombie_runner_die_2",
+    "zombie_runner_die_3",
+    "zombie_runner_die_4",
+    "zombie_runner_die_5"
+   ],
+   "frameRate": 12,
+   "repeat": 0
+  }
+ ]
+}

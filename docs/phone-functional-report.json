@@ -1,0 +1,386 @@
+{
+  "device": "Android WebView debug APK",
+  "startedAt": "2026-12-17T02:13:08.994Z",
+  "checks": {
+    "boot": {
+      "ready": true,
+      "assets": {
+        "manifestLoaded": true,
+        "atlasesExpected": 8,
+        "atlasesLoaded": 8,
+        "framesBySheet": {
+          "hero": 76,
+          "zombie_basic": 86,
+          "zombie_runner": 86,
+          "tiles": 23,
+          "props": 11,
+          "barricades": 6,
+          "fx": 42,
+          "ui": 20
+        },
+        "animationsCreated": 59,
+        "fxAnimationsCreated": 9,
+        "loadErrors": [],
+        "fonts": {
+          "bangers": true,
+          "nunito": true
+        }
+      },
+      "renderer": "webgl",
+      "viewport": {
+        "innerWidth": 915,
+        "innerHeight": 412,
+        "dpr": 2.625,
+        "canvasRect": {
+          "x": 91,
+          "y": 0,
+          "width": 732.77978515625,
+          "height": 412.19049072265625,
+          "canvasWidth": 1280,
+          "canvasHeight": 720,
+          "dpr": 2.625
+        }
+      },
+      "scenes": {
+        "boot": false,
+        "game": true,
+        "hud": true,
+        "gameOver": false
+      },
+      "errors": [],
+      "fonts": {
+        "bangers": true,
+        "nunito": true
+      }
+    },
+    "audioBeforeTap": {
+      "unlocked": false,
+      "ctxState": "none",
+      "decodedCount": 0,
+      "expectedCount": 34,
+      "decodeErrors": [],
+      "loopsStarted": false,
+      "paused": false,
+      "baseGain": 0,
+      "chaseGain": 0,
+      "lowHealthGain": 0,
+      "ambienceGain": 0,
+      "gameOverStingCount": 0,
+      "lastSfx": null,
+      "sfxPlayedCount": 0,
+      "state": {
+        "phase": "initial",
+        "waveActive": false,
+        "lowHealth": false,
+        "gameOver": false
+      }
+    },
+    "audioAfterTap": {
+      "unlocked": true,
+      "ctxState": "running",
+      "decodedCount": 34,
+      "expectedCount": 34,
+      "decodeErrors": [],
+      "loopsStarted": true,
+      "paused": false,
+      "baseGain": 0.55,
+      "chaseGain": 0,
+      "lowHealthGain": 0,
+      "ambienceGain": 0.35,
+      "gameOverStingCount": 0,
+      "lastSfx": null,
+      "sfxPlayedCount": 0,
+      "state": {
+        "phase": "initial",
+        "waveActive": false,
+        "lowHealth": false,
+        "gameOver": false
+      }
+    },
+    "twoFinger": {
+      "before": {
+        "x": 640,
+        "y": 388,
+        "shots": 0
+      },
+      "during": {
+        "left": {
+          "active": true,
+          "pointerId": 1,
+          "forceX": 1,
+          "forceY": 0,
+          "baseX": 200,
+          "baseY": 520.0000236920191
+        },
+        "right": {
+          "active": true,
+          "pointerId": 2,
+          "forceX": 0,
+          "forceY": -1,
+          "baseX": 999.999973346358,
+          "baseY": 520.0000236920191
+        },
+        "player": {
+          "x": 848.51,
+          "y": 388,
+          "facing": "up",
+          "anim": "hero_run_up",
+          "moving": true,
+          "firing": true,
+          "aimAngle": -1.5708,
+          "hurt": false,
+          "dead": false,
+          "shotsFired": 4
+        },
+        "bulletsActive": 2,
+        "bullets": [
+          {
+            "x": 796.5,
+            "y": 142.64,
+            "vx": 0,
+            "vy": -800,
+            "scale": 1.6,
+            "glowScale": 2.4,
+            "glowVisible": true
+          },
+          {
+            "x": 860.51,
+            "y": 322.66,
+            "vx": 0,
+            "vy": -800,
+            "scale": 1.6,
+            "glowScale": 2.4,
+            "glowVisible": true
+          }
+        ]
+      },
+      "after": {
+        "left": {
+          "active": false,
+          "pointerId": -1,
+          "forceX": 0,
+          "forceY": 0,
+          "baseX": 156,
+          "baseY": 548
+        },
+        "right": {
+          "active": false,
+          "pointerId": -1,
+          "forceX": 0,
+          "forceY": 0,
+          "baseX": 1124,
+          "baseY": 548
+        },
+        "firing": false
+      },
+      "moved": 208.51,
+      "shotsFired": 4
+    },
+    "boardUp": {
+      "fieldReady": {
+        "nearestSpawn": 0,
+        "canBoardUp": true,
+        "reason": "ok",
+        "boardCost": 500
+      },
+      "build1": {
+        "ok": true,
+        "spawnIndex": 0,
+        "credits": 100
+      },
+      "afterBuild": {
+        "credits": 100,
+        "barricades": [
+          {
+            "spawnIndex": 0,
+            "side": "left",
+            "hp": 5,
+            "maxHp": 5,
+            "stage": 1,
+            "frame": "barricade_left_intact",
+            "x": 32,
+            "y": 224
+          }
+        ]
+      },
+      "build2": {
+        "ok": false,
+        "reason": "already_boarded"
+      },
+      "fieldActive": {
+        "nearestSpawn": -1,
+        "canBoardUp": false,
+        "reason": "not_between_waves",
+        "boardCost": 500
+      },
+      "buildActive": {
+        "ok": false,
+        "reason": "not_between_waves"
+      },
+      "buildPaused": {
+        "ok": false,
+        "reason": "paused"
+      },
+      "buildGameOver": {
+        "ok": false,
+        "reason": "game_over"
+      },
+      "overScene": {
+        "ready": false,
+        "scenes": {
+          "boot": false,
+          "game": false,
+          "hud": false,
+          "gameOver": true
+        }
+      },
+      "afterRetry": {
+        "ready": true,
+        "hp": 100,
+        "credits": 0,
+        "wave": 0,
+        "gameOver": false,
+        "scenes": {
+          "boot": false,
+          "game": true,
+          "hud": true,
+          "gameOver": false
+        }
+      }
+    },
+    "pause": {
+      "pausedA": {
+        "paused": true,
+        "elapsedMs": 759.8
+      },
+      "pausedB": {
+        "paused": true,
+        "elapsedMs": 759.8
+      },
+      "resumed": {
+        "paused": false,
+        "elapsedMs": 1329.78
+      },
+      "frozenDelta": 0,
+      "resumedDelta": 569.98
+    },
+    "pointerLatency": {
+      "moving": {
+        "count": 12,
+        "meanMs": 12.71,
+        "p95Ms": 47.5,
+        "maxMs": 47.5,
+        "samples": [
+          47.5,
+          29.1,
+          4.7,
+          2.8,
+          7.4,
+          2.8,
+          14.3,
+          4.7,
+          3.7,
+          6.1,
+          6.8,
+          22.6
+        ]
+      },
+      "firing": {
+        "count": 12,
+        "meanMs": 13.12,
+        "p95Ms": 30.9,
+        "maxMs": 30.9,
+        "samples": [
+          4.8,
+          24.4,
+          19.9,
+          2.4,
+          30.9,
+          7.8,
+          8.2,
+          3.9,
+          11.5,
+          25.7,
+          10.4,
+          7.6
+        ]
+      }
+    },
+    "textureMemory": {
+      "rawBytes": 18874368,
+      "rawMiB": 18,
+      "withMipsMiB": 24,
+      "pages": {
+        "hero": {
+          "w": 1024,
+          "h": 1024,
+          "bytes": 4194304
+        },
+        "zombie_basic": {
+          "w": 1024,
+          "h": 1024,
+          "bytes": 4194304
+        },
+        "zombie_runner": {
+          "w": 1024,
+          "h": 1024,
+          "bytes": 4194304
+        },
+        "tiles": {
+          "w": 512,
+          "h": 512,
+          "bytes": 1048576
+        },
+        "props": {
+          "w": 1024,
+          "h": 512,
+          "bytes": 2097152
+        },
+        "barricades": {
+          "w": 512,
+          "h": 512,
+          "bytes": 1048576
+        },
+        "fx": {
+          "w": 512,
+          "h": 512,
+          "bytes": 1048576
+        },
+        "ui": {
+          "w": 512,
+          "h": 512,
+          "bytes": 1048576
+        }
+      }
+    },
+    "final": {
+      "ready": true,
+      "errors": [],
+      "audio": {
+        "unlocked": true,
+        "ctxState": "running",
+        "decodedCount": 34,
+        "expectedCount": 34,
+        "decodeErrors": [],
+        "loopsStarted": true,
+        "paused": false,
+        "baseGain": 0.55,
+        "chaseGain": 0,
+        "lowHealthGain": 0,
+        "ambienceGain": 0.35,
+        "gameOverStingCount": 1,
+        "lastSfx": "blaster_fire_1",
+        "sfxPlayedCount": 42,
+        "state": {
+          "phase": "initial",
+          "waveActive": false,
+          "lowHealth": false,
+          "gameOver": false
+        }
+      },
+      "cdpErrors": []
+    }
+  },
+  "errors": [],
+  "finishedAt": "2026-12-17T02:13:51.226Z"
+}

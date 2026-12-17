@@ -1,5 +1,25 @@
 node_modules/
 dist/
+dist-e2e/
 .vite/
 *.log
 .DS_Store
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+.env.e2e
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/app/keystore.properties
+android/app/*.keystore
+android/capacitor-cordova-android-plugins/build/
+android/app/src/main/assets/public/
+android/app/src/main/assets/capacitor.config.json
+android/app/src/main/assets/capacitor.plugins.json
+
+# Python bytecode
+__pycache__/
+*.pyc

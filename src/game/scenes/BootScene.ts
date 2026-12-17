@@ -1,133 +1,176 @@
 import Phaser from 'phaser';
-import {
-  COLORS, PLAYER_SIZE, ZOMBIE_SIZE, JOYSTICK_RADIUS,
-} from '../constants';
+import type { AudioIndex, KitAssetsReport, KitManifest } from '../kit';
+import { KIT_BASE } from '../kit';
+import { AudioManager } from '../audio/AudioManager';
 
 /**
- * BootScene: generates all placeholder textures programmatically,
- * then launches the GameScene.
+ * BootScene loads the kit manifest, every atlas, and the audio index.
+ * There are no generated placeholder textures: all art comes from
+ * public/assets/kit/ through manifest.json.
  */
 export class BootScene extends Phaser.Scene {
+  private atlasesQueued = false;
+  private bootFinished = false;
+  private loadErrors: string[] = [];
+
   constructor() {
     super({ key: 'BootScene' });
   }
 
   preload(): void {
-    // Nothing to load from disk — we generate everything.
+    this.load.on('loaderror', (file: Phaser.Loader.File) => {
+      this.loadErrors.push(`${file.key}: ${file.url}`);
+    });
+    this.load.json('kit-manifest', `${KIT_BASE}manifest.json`);
+    this.load.json('kit-audio', `${KIT_BASE}audio/audio.json`);
   }
 
   create(): void {
-    this.generateTextures();
+    const manifest = this.cache.json.get('kit-manifest') as KitManifest | undefined;
+    if (!manifest) {
+      this.failBoot(['kit-manifest: failed to load']);
+      return;
+    }
+
+    if (!this.atlasesQueued) {
+      this.atlasesQueued = true;
+      for (const [key, atlas] of Object.entries(manifest.atlases)) {
+        this.load.atlas(key, `${KIT_BASE}${atlas.image}`, `${KIT_BASE}${atlas.json}`);
+      }
+      this.load.once(Phaser.Loader.Events.COMPLETE, () => {
+        void this.finishBoot();
+      });
+      this.load.start();
+      return;
+    }
+  }
+
+  private async finishBoot(): Promise<void> {
+    if (this.bootFinished) return;
+    this.bootFinished = true;
+
+    const manifest = this.cache.json.get('kit-manifest') as KitManifest | undefined;
+    const audioIndex = this.cache.json.get('kit-audio') as AudioIndex | undefined;
+    if (!manifest || !audioIndex) {
+      this.failBoot(['kit manifest or audio index missing']);
+      return;
+    }
+
+    for (const [key, atlas] of Object.entries(manifest.atlases)) {
+      if (!this.textures.exists(key)) {
+        this.loadErrors.push(`texture missing after load: ${key} (${atlas.frameCount} frames expected)`);
+      }
+    }
+    for (const [key, family] of Object.entries(manifest.fonts)) {
+      if (!family.file) {
+        this.loadErrors.push(`font metadata missing: ${key}`);
+      }
+    }
+    if (this.loadErrors.length > 0) {
+      this.failBoot(this.loadErrors);
+      return;
+    }
+
+    const animationCount = this.createAnimations(manifest);
+    const fxAnimationCount = this.createFxAnimations(manifest);
+
+    const existingAudio = this.registry.get('audio') as AudioManager | undefined;
+    existingAudio?.dispose();
+    const audio = new AudioManager(audioIndex, `${KIT_BASE}audio/`);
+    this.registry.set('audio', audio);
+    this.registry.set('audio-index', audioIndex);
+    this.registry.set('audio-manager', audio);
+
+    await this.loadFonts();
+
+    const report: KitAssetsReport = {
+      manifestLoaded: true,
+      atlasesExpected: Object.keys(manifest.atlases).length,
+      atlasesLoaded: Object.keys(manifest.atlases).filter((key) => this.textures.exists(key)).length,
+      framesBySheet: Object.fromEntries(
+        Object.entries(manifest.atlases).map(([key, atlas]) => [key, atlas.frameCount]),
+      ),
+      animationsCreated: animationCount,
+      fxAnimationsCreated: fxAnimationCount,
+      loadErrors: [...this.loadErrors],
+      fonts: {
+        bangers: document.fonts.check('32px Bangers'),
+        nunito: document.fonts.check('700 20px Nunito'),
+      },
+    };
+    this.registry.set('kit-manifest', manifest);
+    this.registry.set('kit-audio-index', audioIndex);
+    this.registry.set('kit-report', report);
+    this.registry.set('audio-manager', audio);
     this.scene.start('GameScene');
   }
 
-  private generateTextures(): void {
-    // Player sprite (blue square with direction indicator)
-    const pg = this.make.graphics({ x: 0, y: 0 });
-    pg.fillStyle(COLORS.player, 1);
-    pg.fillRect(0, 0, PLAYER_SIZE, PLAYER_SIZE);
-    pg.fillStyle(0xffffff, 0.8);
-    pg.fillRect(PLAYER_SIZE - 8, PLAYER_SIZE / 2 - 3, 8, 6); // gun barrel
-    pg.generateTexture('player', PLAYER_SIZE, PLAYER_SIZE);
-    pg.destroy();
-
-    // Basic zombie sprite (green square)
-    const zg = this.make.graphics({ x: 0, y: 0 });
-    zg.fillStyle(COLORS.zombie, 1);
-    zg.fillRect(0, 0, ZOMBIE_SIZE, ZOMBIE_SIZE);
-    zg.fillStyle(0xff0000, 0.6);
-    zg.fillCircle(ZOMBIE_SIZE * 0.3, ZOMBIE_SIZE * 0.35, 4);
-    zg.fillCircle(ZOMBIE_SIZE * 0.7, ZOMBIE_SIZE * 0.35, 4);
-    zg.generateTexture('zombie', ZOMBIE_SIZE, ZOMBIE_SIZE);
-    zg.destroy();
-
-    // Runner zombie (orange-red, slightly smaller)
-    const rg = this.make.graphics({ x: 0, y: 0 });
-    rg.fillStyle(COLORS.runner, 1);
-    const runnerSize = ZOMBIE_SIZE - 4;
-    rg.fillRect(2, 2, runnerSize, runnerSize);
-    rg.fillStyle(0xff0000, 0.8);
-    rg.fillCircle(ZOMBIE_SIZE * 0.3, ZOMBIE_SIZE * 0.35, 3);
-    rg.fillCircle(ZOMBIE_SIZE * 0.7, ZOMBIE_SIZE * 0.35, 3);
-    rg.generateTexture('zombie_runner', ZOMBIE_SIZE, ZOMBIE_SIZE);
-    rg.destroy();
-
-    // Bullet (small yellow circle)
-    const bg = this.make.graphics({ x: 0, y: 0 });
-    bg.fillStyle(COLORS.bullet, 1);
-    bg.fillCircle(4, 4, 4);
-    bg.generateTexture('bullet', 8, 8);
-    bg.destroy();
-
-    // Joystick base
-    const jbg = this.make.graphics({ x: 0, y: 0 });
-    jbg.fillStyle(0xffffff, 0.25);
-    jbg.fillCircle(JOYSTICK_RADIUS, JOYSTICK_RADIUS, JOYSTICK_RADIUS);
-    jbg.lineStyle(2, 0xffffff, 0.4);
-    jbg.strokeCircle(JOYSTICK_RADIUS, JOYSTICK_RADIUS, JOYSTICK_RADIUS);
-    jbg.generateTexture('joystick_base', JOYSTICK_RADIUS * 2, JOYSTICK_RADIUS * 2);
-    jbg.destroy();
-
-    // Joystick thumb
-    const jtg = this.make.graphics({ x: 0, y: 0 });
-    jtg.fillStyle(0xffffff, 0.5);
-    jtg.fillCircle(20, 20, 20);
-    jtg.generateTexture('joystick_thumb', 40, 40);
-    jtg.destroy();
-
-    // Board-up texture (brown plank)
-    const bbg = this.make.graphics({ x: 0, y: 0 });
-    bbg.fillStyle(COLORS.boardUp, 1);
-    bbg.fillRect(0, 0, 48, 64);
-    bbg.lineStyle(2, 0x5C3317, 1);
-    bbg.strokeRect(0, 0, 48, 64);
-    // wood grain lines
-    for (let i = 1; i < 4; i++) {
-      bbg.lineStyle(1, 0x5C3317, 0.5);
-      bbg.lineBetween(0, i * 16, 48, i * 16);
+  private async loadFonts(): Promise<void> {
+    try {
+      await Promise.race([
+        Promise.all([
+          document.fonts.load('32px Bangers'),
+          document.fonts.load('700 20px Nunito'),
+        ]),
+        new Promise((resolve) => window.setTimeout(resolve, 2500)),
+      ]);
+    } catch {
+      // The game falls back to system fonts if a font cannot load.
     }
-    bbg.generateTexture('board_up', 48, 64);
-    bbg.destroy();
+  }
 
-    // Particle (small white circle for death effects)
-    const ptg = this.make.graphics({ x: 0, y: 0 });
-    ptg.fillStyle(0x88ff88, 1);
-    ptg.fillCircle(3, 3, 3);
-    ptg.generateTexture('particle_green', 6, 6);
-    ptg.destroy();
+  private createAnimations(manifest: KitManifest): number {
+    let count = 0;
+    for (const animation of manifest.animations) {
+      if (this.anims.exists(animation.key)) {
+        this.anims.remove(animation.key);
+      }
+      this.anims.create({
+        key: animation.key,
+        frames: animation.frames.map((frame) => ({ key: animation.sheet, frame })),
+        frameRate: animation.frameRate,
+        repeat: animation.repeat,
+      });
+      count += 1;
+    }
+    return count;
+  }
 
-    // Red particle (damage)
-    const rpg = this.make.graphics({ x: 0, y: 0 });
-    rpg.fillStyle(0xff4444, 1);
-    rpg.fillCircle(3, 3, 3);
-    rpg.generateTexture('particle_red', 6, 6);
-    rpg.destroy();
+  private createFxAnimations(manifest: KitManifest): number {
+    let count = 0;
+    for (const [key, def] of Object.entries(manifest.fx.animations)) {
+      if (def.frames.length <= 1 || def.fps <= 0) {
+        continue;
+      }
+      if (this.anims.exists(key)) {
+        this.anims.remove(key);
+      }
+      this.anims.create({
+        key,
+        frames: def.frames.map((frame) => ({ key: manifest.fx.atlas, frame })),
+        frameRate: def.fps,
+        repeat: def.repeat,
+      });
+      count += 1;
+    }
+    return count;
+  }
 
-    // Diner floor tile
-    const ftg = this.make.graphics({ x: 0, y: 0 });
-    ftg.fillStyle(COLORS.floor, 1);
-    ftg.fillRect(0, 0, 64, 64);
-    ftg.lineStyle(1, 0x2a2a1a, 0.5);
-    ftg.strokeRect(0, 0, 64, 64);
-    ftg.generateTexture('floor_tile', 64, 64);
-    ftg.destroy();
-
-    // Wall segment
-    const wg = this.make.graphics({ x: 0, y: 0 });
-    wg.fillStyle(COLORS.wall, 1);
-    wg.fillRect(0, 0, 64, 32);
-    wg.lineStyle(1, 0x666655, 0.8);
-    wg.strokeRect(0, 0, 64, 32);
-    wg.generateTexture('wall_segment', 64, 32);
-    wg.destroy();
-
-    // Spawn point marker (doorway)
-    const sg = this.make.graphics({ x: 0, y: 0 });
-    sg.fillStyle(COLORS.spawnPoint, 0.6);
-    sg.fillRect(0, 0, 48, 64);
-    sg.lineStyle(2, 0x442211, 1);
-    sg.strokeRect(0, 0, 48, 64);
-    sg.generateTexture('spawn_marker', 48, 64);
-    sg.destroy();
+  private failBoot(errors: string[]): void {
+    const report: KitAssetsReport = {
+      manifestLoaded: false,
+      atlasesExpected: 0,
+      atlasesLoaded: 0,
+      framesBySheet: {},
+      animationsCreated: 0,
+      fxAnimationsCreated: 0,
+      loadErrors: errors,
+      fonts: { bangers: false, nunito: false },
+    };
+    this.registry.set('kit-report', report);
+    window.dispatchEvent(new CustomEvent('dead-dinner:boot-error', { detail: errors }));
+    // Keep the console message for automated checks.
+    // eslint-disable-next-line no-console
+    console.error('Dead Dinner failed to load its kit:', errors);
   }
 }

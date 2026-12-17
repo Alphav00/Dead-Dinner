@@ -1,0 +1,329 @@
+{
+  "device": "Android emulator (isolated AVD)",
+  "cycles": [
+    {
+      "cycle": 1,
+      "pidBefore": "3788",
+      "pid": "3788",
+      "focusHome": "mCurrentFocus=Window{c21cadd u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
+      "focusApp": "mCurrentFocus=Window{a7593d5 u0 com.deaddinner.game/com.deaddinner.game.MainActivity}",
+      "before": {
+        "ready": true,
+        "errors": [],
+        "elapsedMs": 1686.88,
+        "audio": "running",
+        "scenes": {
+          "boot": false,
+          "game": true,
+          "hud": true,
+          "gameOver": false
+        }
+      },
+      "after": {
+        "ready": true,
+        "errors": [],
+        "elapsedMs": 2086.67,
+        "audio": "running",
+        "scenes": {
+          "boot": false,
+          "game": true,
+          "hud": true,
+          "gameOver": false
+        }
+      },
+      "elapsedAdvanced": true
+    },
+    {
+      "cycle": 2,
+      "pidBefore": "3788",
+      "pid": "3788",
+      "focusHome": "mCurrentFocus=Window{c21cadd u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
+      "focusApp": "mCurrentFocus=Window{a7593d5 u0 com.deaddinner.game/com.deaddinner.game.MainActivity}",
+      "before": {
+        "ready": true,
+        "errors": [],
+        "elapsedMs": 2630.58,
+        "audio": "running",
+        "scenes": {
+          "boot": false,
+          "game": true,
+          "hud": true,
+          "gameOver": false
+        }
+      },
+      "after": {
+        "ready": true,
+        "errors": [],
+        "elapsedMs": 3030.52,
+        "audio": "running",
+        "scenes": {
+          "boot": false,
+          "game": true,
+          "hud": true,
+          "gameOver": false
+        }
+      },
+      "elapsedAdvanced": true
+    },
+    {
+      "cycle": 3,
+      "pidBefore": "3788",
+      "pid": "3788",
+      "focusHome": "mCurrentFocus=Window{c21cadd u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
+      "focusApp": "mCurrentFocus=Window{a7593d5 u0 com.deaddinner.game/com.deaddinner.game.MainActivity}",
+      "before": {
+        "ready": true,
+        "errors": [],
+        "elapsedMs": 3697.18,
+        "audio": "running",
+        "scenes": {
+          "boot": false,
+          "game": true,
+          "hud": true,
+          "gameOver": false
+        }
+      },
+      "after": {
+        "ready": true,
+        "errors": [],
+        "elapsedMs": 4147.02,
+        "audio": "running",
+        "scenes": {
+          "boot": false,
+          "game": true,
+          "hud": true,
+          "gameOver": false
+        }
+      },
+      "elapsedAdvanced": true
+    },
+    {
+      "cycle": 4,
+      "pidBefore": "3788",
+      "pid": "3788",
+      "focusHome": "mCurrentFocus=Window{c21cadd u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
+      "focusApp": "mCurrentFocus=Window{a7593d5 u0 com.deaddinner.game/com.deaddinner.game.MainActivity}",
+      "before": {
+        "ready": true,
+        "errors": [],
+        "elapsedMs": 4696.98,
+        "audio": "running",
+        "scenes": {
+          "boot": false,
+          "game": true,
+          "hud": true,
+          "gameOver": false
+        }
+      },
+      "after": {
+        "ready": true,
+        "errors": [],
+        "elapsedMs": 5080.28,
+        "audio": "running",
+        "scenes": {
+          "boot": false,
+          "game": true,
+          "hud": true,
+          "gameOver": false
+        }
+      },
+      "elapsedAdvanced": true
+    },
+    {
+      "cycle": 5,
+      "pidBefore": "3788",
+      "pid": "3788",
+      "focusHome": "mCurrentFocus=Window{c21cadd u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
+      "focusApp": "mCurrentFocus=Window{a7593d5 u0 com.deaddinner.game/com.deaddinner.game.MainActivity}",
+      "before": {
+        "ready": true,
+        "errors": [],
+        "elapsedMs": 6033.24,
+        "audio": "running",
+        "scenes": {
+          "boot": false,
+          "game": true,
+          "hud": true,
+          "gameOver": false
+        }
+      },
+      "after": {
+        "ready": true,
+        "errors": [],
+        "elapsedMs": 6466.34,
+        "audio": "running",
+        "scenes": {
+          "boot": false,
+          "game": true,
+          "hud": true,
+          "gameOver": false
+        }
+      },
+      "elapsedAdvanced": true
+    },
+    {
+      "cycle": 6,
+      "pidBefore": "3788",
+      "pid": "3788",
+      "focusHome": "mCurrentFocus=Window{c21cadd u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
+      "focusApp": "mCurrentFocus=Window{a7593d5 u0 com.deaddinner.game/com.deaddinner.game.MainActivity}",
+      "before": {
+        "ready": true,
+        "errors": [],
+        "elapsedMs": 7066.28,
+        "audio": "running",
+        "scenes": {
+          "boot": false,
+          "game": true,
+          "hud": true,
+          "gameOver": false
+        }
+      },
+      "after": {
+        "ready": true,
+        "errors": [],
+        "elapsedMs": 7466.11,
+        "audio": "running",
+        "scenes": {
+          "boot": false,
+          "game": true,
+          "hud": true,
+          "gameOver": false
+        }
+      },
+      "elapsedAdvanced": true
+    },
+    {
+      "cycle": 7,
+      "pidBefore": "3788",
+      "pid": "3788",
+      "focusHome": "mCurrentFocus=Window{c21cadd u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
+      "focusApp": "mCurrentFocus=Window{a7593d5 u0 com.deaddinner.game/com.deaddinner.game.MainActivity}",
+      "before": {
+        "ready": true,
+        "errors": [],
+        "elapsedMs": 8265.8,
+        "audio": "running",
+        "scenes": {
+          "boot": false,
+          "game": true,
+          "hud": true,
+          "gameOver": false
+        }
+      },
+      "after": {
+        "ready": true,
+        "errors": [],
+        "elapsedMs": 8748.84,
+        "audio": "running",
+        "scenes": {
+          "boot": false,
+          "game": true,
+          "hud": true,
+          "gameOver": false
+        }
+      },
+      "elapsedAdvanced": true
+    },
+    {
+      "cycle": 8,
+      "pidBefore": "3788",
+      "pid": "3788",
+      "focusHome": "mCurrentFocus=Window{c21cadd u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
+      "focusApp": "mCurrentFocus=Window{a7593d5 u0 com.deaddinner.game/com.deaddinner.game.MainActivity}",
+      "before": {
+        "ready": true,
+        "errors": [],
+        "elapsedMs": 9348.8,
+        "audio": "running",
+        "scenes": {
+          "boot": false,
+          "game": true,
+          "hud": true,
+          "gameOver": false
+        }
+      },
+      "after": {
+        "ready": true,
+        "errors": [],
+        "elapsedMs": 9782.03,
+        "audio": "running",
+        "scenes": {
+          "boot": false,
+          "game": true,
+          "hud": true,
+          "gameOver": false
+        }
+      },
+      "elapsedAdvanced": true
+    },
+    {
+      "cycle": 9,
+      "pidBefore": "3788",
+      "pid": "3788",
+      "focusHome": "mCurrentFocus=Window{c21cadd u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
+      "focusApp": "mCurrentFocus=Window{a7593d5 u0 com.deaddinner.game/com.deaddinner.game.MainActivity}",
+      "before": {
+        "ready": true,
+        "errors": [],
+        "elapsedMs": 10448.62,
+        "audio": "running",
+        "scenes": {
+          "boot": false,
+          "game": true,
+          "hud": true,
+          "gameOver": false
+        }
+      },
+      "after": {
+        "ready": true,
+        "errors": [],
+        "elapsedMs": 10831.83,
+        "audio": "running",
+        "scenes": {
+          "boot": false,
+          "game": true,
+          "hud": true,
+          "gameOver": false
+        }
+      },
+      "elapsedAdvanced": true
+    },
+    {
+      "cycle": 10,
+      "pidBefore": "3788",
+      "pid": "3788",
+      "focusHome": "mCurrentFocus=Window{c21cadd u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
+      "focusApp": "mCurrentFocus=Window{a7593d5 u0 com.deaddinner.game/com.deaddinner.game.MainActivity}",
+      "before": {
+        "ready": true,
+        "errors": [],
+        "elapsedMs": 11548.26,
+        "audio": "running",
+        "scenes": {
+          "boot": false,
+          "game": true,
+          "hud": true,
+          "gameOver": false
+        }
+      },
+      "after": {
+        "ready": true,
+        "errors": [],
+        "elapsedMs": 11931.5,
+        "audio": "running",
+        "scenes": {
+          "boot": false,
+          "game": true,
+          "hud": true,
+          "gameOver": false
+        }
+      },
+      "elapsedAdvanced": true
+    }
+  ],
+  "startedAt": "2026-12-17T02:14:10.141Z",
+  "pidBefore": "3788",
+  "pidAfter": "3788",
+  "finishedAt": "2026-12-17T02:15:05.401Z"
+}

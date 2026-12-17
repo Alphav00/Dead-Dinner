@@ -1,6 +1,6 @@
 {
   "device": "Android WebView debug APK",
-  "startedAt": "2026-12-16T20:21:53.960Z",
+  "startedAt": "2026-12-17T02:13:08.994Z",
   "checks": {
     "boot": {
       "ready": true,
@@ -84,15 +84,15 @@
       "loopsStarted": true,
       "paused": false,
       "baseGain": 0.55,
-      "chaseGain": 0.45,
+      "chaseGain": 0,
       "lowHealthGain": 0,
       "ambienceGain": 0.35,
       "gameOverStingCount": 0,
-      "lastSfx": "zombie_spawn",
-      "sfxPlayedCount": 4,
+      "lastSfx": null,
+      "sfxPlayedCount": 0,
       "state": {
-        "phase": "active",
-        "waveActive": true,
+        "phase": "initial",
+        "waveActive": false,
         "lowHealth": false,
         "gameOver": false
       }
@@ -121,7 +121,7 @@
           "baseY": 520.0000236920191
         },
         "player": {
-          "x": 804.51,
+          "x": 848.51,
           "y": 388,
           "facing": "up",
           "anim": "hero_run_up",
@@ -130,21 +130,27 @@
           "aimAngle": -1.5708,
           "hurt": false,
           "dead": false,
-          "shotsFired": 3
+          "shotsFired": 4
         },
         "bulletsActive": 2,
         "bullets": [
           {
-            "x": 726.5,
-            "y": 82.65,
+            "x": 796.5,
+            "y": 142.64,
             "vx": 0,
-            "vy": -800
+            "vy": -800,
+            "scale": 1.6,
+            "glowScale": 2.4,
+            "glowVisible": true
           },
           {
-            "x": 792.5,
-            "y": 258.65,
+            "x": 860.51,
+            "y": 322.66,
             "vx": 0,
-            "vy": -800
+            "vy": -800,
+            "scale": 1.6,
+            "glowScale": 2.4,
+            "glowVisible": true
           }
         ]
       },
@@ -167,8 +173,8 @@
         },
         "firing": false
       },
-      "moved": 164.51,
-      "shotsFired": 3
+      "moved": 208.51,
+      "shotsFired": 4
     },
     "boardUp": {
       "fieldReady": {
@@ -245,58 +251,58 @@
     "pause": {
       "pausedA": {
         "paused": true,
-        "elapsedMs": 396.25
+        "elapsedMs": 759.8
       },
       "pausedB": {
         "paused": true,
-        "elapsedMs": 396.25
+        "elapsedMs": 759.8
       },
       "resumed": {
         "paused": false,
-        "elapsedMs": 747.95
+        "elapsedMs": 1329.78
       },
       "frozenDelta": 0,
-      "resumedDelta": 351.70000000000005
+      "resumedDelta": 569.98
     },
     "pointerLatency": {
       "moving": {
         "count": 12,
-        "meanMs": 8.79,
-        "p95Ms": 33.9,
-        "maxMs": 33.9,
+        "meanMs": 12.71,
+        "p95Ms": 47.5,
+        "maxMs": 47.5,
         "samples": [
-          3.5,
-          4,
-          3.3,
-          8.4,
-          2.6,
-          3.8,
-          2.1,
-          5.9,
-          32.4,
-          3.2,
-          33.9,
-          2.4
+          47.5,
+          29.1,
+          4.7,
+          2.8,
+          7.4,
+          2.8,
+          14.3,
+          4.7,
+          3.7,
+          6.1,
+          6.8,
+          22.6
         ]
       },
       "firing": {
         "count": 12,
-        "meanMs": 6.14,
-        "p95Ms": 15.7,
-        "maxMs": 15.7,
+        "meanMs": 13.12,
+        "p95Ms": 30.9,
+        "maxMs": 30.9,
         "samples": [
-          9,
-          8.1,
-          8.1,
-          15.7,
-          3.1,
-          2.2,
+          4.8,
+          24.4,
+          19.9,
+          2.4,
+          30.9,
+          7.8,
+          8.2,
           3.9,
-          6.9,
-          4.2,
-          3.3,
-          6.4,
-          2.8
+          11.5,
+          25.7,
+          10.4,
+          7.6
         ]
       }
     },
@@ -363,8 +369,8 @@
         "lowHealthGain": 0,
         "ambienceGain": 0.35,
         "gameOverStingCount": 1,
-        "lastSfx": "blaster_fire_2",
-        "sfxPlayedCount": 38,
+        "lastSfx": "blaster_fire_1",
+        "sfxPlayedCount": 42,
         "state": {
           "phase": "initial",
           "waveActive": false,
@@ -376,5 +382,5 @@
     }
   },
   "errors": [],
-  "finishedAt": "2026-12-16T20:22:26.827Z"
+  "finishedAt": "2026-12-17T02:13:51.226Z"
 }

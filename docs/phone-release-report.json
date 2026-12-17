@@ -1,22 +1,22 @@
 {
-  "device": "dedicated emulator",
+  "device": "emulator-5558",
   "package": "com.deaddinner.game",
-  "startedAt": "2026-12-16T20:08:25.238Z",
+  "startedAt": "2026-12-17T02:16:05.490Z",
   "soakSeconds": 600,
   "start": {
     "cold": {
       "status": "ok",
       "launchState": "COLD",
-      "totalTimeMs": 1740,
-      "waitTimeMs": 1754
+      "totalTimeMs": 2236,
+      "waitTimeMs": 2285
     },
     "warm": {
       "status": "ok",
       "launchState": "HOT",
-      "totalTimeMs": 408,
-      "waitTimeMs": 684
+      "totalTimeMs": 151,
+      "waitTimeMs": 172
     },
-    "pid": "8048",
+    "pid": "5086",
     "battery": {
       "levelPercent": 100,
       "temperatureC": 25
@@ -34,53 +34,53 @@
   "memory": [
     {
       "markSec": 0,
-      "timeSec": 1.5,
-      "totalPssKb": 71536,
-      "totalPssMiB": 69.9,
-      "Java Heap": 3492,
-      "Native Heap": 18980,
+      "timeSec": 1.4,
+      "totalPssKb": 71256,
+      "totalPssMiB": 69.6,
+      "Java Heap": 3612,
+      "Native Heap": 19712,
       "Graphics": 0,
-      "Stack": 1156,
-      "Code": 9852
+      "Stack": 1160,
+      "Code": 11704
     },
     {
       "markSec": 60,
-      "timeSec": 61.1,
-      "totalPssKb": 78858,
-      "totalPssMiB": 77,
-      "Java Heap": 6204,
-      "Native Heap": 18976,
+      "timeSec": 61.2,
+      "totalPssKb": 75758,
+      "totalPssMiB": 74,
+      "Java Heap": 6196,
+      "Native Heap": 18932,
       "Graphics": 0,
-      "Stack": 1124,
-      "Code": 9120
+      "Stack": 1112,
+      "Code": 9020
     },
     {
       "markSec": 300,
-      "timeSec": 300.7,
-      "totalPssKb": 78796,
-      "totalPssMiB": 76.9,
-      "Java Heap": 6088,
-      "Native Heap": 19040,
+      "timeSec": 301.1,
+      "totalPssKb": 75948,
+      "totalPssMiB": 74.2,
+      "Java Heap": 6316,
+      "Native Heap": 18996,
       "Graphics": 0,
-      "Stack": 1124,
-      "Code": 9036
+      "Stack": 1120,
+      "Code": 9012
     },
     {
       "markSec": 600,
-      "timeSec": 600.4,
-      "totalPssKb": 81024,
-      "totalPssMiB": 79.1,
-      "Java Heap": 8196,
-      "Native Heap": 19032,
+      "timeSec": 600.7,
+      "totalPssKb": 80789,
+      "totalPssMiB": 78.9,
+      "Java Heap": 7288,
+      "Native Heap": 19000,
       "Graphics": 0,
-      "Stack": 1136,
-      "Code": 9024
+      "Stack": 1144,
+      "Code": 9048
     }
   ],
   "battery": [
     {
       "markSec": 0,
-      "timeSec": 1.5,
+      "timeSec": 1.4,
       "battery": {
         "levelPercent": 100,
         "temperatureC": 25
@@ -95,18 +95,18 @@
         }
       },
       "mem": {
-        "totalPssKb": 79154,
-        "totalPssMiB": 77.3,
-        "Java Heap": 5244,
-        "Native Heap": 18904,
+        "totalPssKb": 74818,
+        "totalPssMiB": 73.1,
+        "Java Heap": 5100,
+        "Native Heap": 19680,
         "Graphics": 0,
-        "Stack": 1156,
-        "Code": 10976
+        "Stack": 1160,
+        "Code": 8988
       }
     },
     {
       "markSec": 300,
-      "timeSec": 300.7,
+      "timeSec": 301.1,
       "battery": {
         "levelPercent": 100,
         "temperatureC": 25
@@ -121,18 +121,18 @@
         }
       },
       "mem": {
-        "totalPssKb": 77900,
-        "totalPssMiB": 76.1,
-        "Java Heap": 5192,
-        "Native Heap": 19040,
+        "totalPssKb": 74714,
+        "totalPssMiB": 73,
+        "Java Heap": 5108,
+        "Native Heap": 18996,
         "Graphics": 0,
-        "Stack": 1124,
-        "Code": 9036
+        "Stack": 1132,
+        "Code": 8948
       }
     },
     {
       "markSec": 600,
-      "timeSec": 600.4,
+      "timeSec": 600.7,
       "battery": {
         "levelPercent": 100,
         "temperatureC": 25
@@ -147,13 +147,13 @@
         }
       },
       "mem": {
-        "totalPssKb": 77984,
-        "totalPssMiB": 76.2,
-        "Java Heap": 5140,
-        "Native Heap": 19032,
+        "totalPssKb": 78604,
+        "totalPssMiB": 76.8,
+        "Java Heap": 5064,
+        "Native Heap": 19004,
         "Graphics": 0,
-        "Stack": 1148,
-        "Code": 9024
+        "Stack": 1144,
+        "Code": 9048
       }
     }
   ],
@@ -161,100 +161,100 @@
   "frames": {
     "windowSeconds": 60,
     "summary": {
-      "totalFrames": 1279,
-      "jankyFrames": 1071,
-      "jankyPercent": 83.74,
+      "totalFrames": 1439,
+      "jankyFrames": 1196,
+      "jankyPercent": 83.11,
       "legacyJankyPercent": 100,
-      "p50Ms": 81,
-      "p90Ms": 133,
-      "p95Ms": 150,
-      "p99Ms": 200
+      "p50Ms": 73,
+      "p90Ms": 109,
+      "p95Ms": 117,
+      "p99Ms": 150
     },
     "framestats": {
       "columns": 24,
       "rows": 120,
       "completedFrames": 120,
-      "spanSeconds": 8.65,
-      "meanFps": 13.75,
-      "intervalMeanMs": 72.72,
-      "p50Ms": 37.81,
-      "p90Ms": 61.66,
-      "p95Ms": 75.87,
-      "p99Ms": 1103.65,
-      "maxMs": 2167.03,
-      "over33ms": 81,
-      "over100ms": 4
+      "spanSeconds": 5.2,
+      "meanFps": 22.88,
+      "intervalMeanMs": 43.71,
+      "p50Ms": 38.39,
+      "p90Ms": 72.53,
+      "p95Ms": 85.93,
+      "p99Ms": 90.1,
+      "maxMs": 95.17,
+      "over33ms": 78,
+      "over100ms": 0
     }
   },
   "backgroundCycles": [
     {
       "cycle": 1,
-      "focusHome": "mCurrentFocus=Window{224fccf u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
-      "focusApp": "mCurrentFocus=Window{fea1440 u0 com.deaddinner.game/com.deaddinner.game.MainActivity}",
-      "pid": "8048",
+      "focusHome": "mCurrentFocus=Window{b42e06c u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
+      "focusApp": "mCurrentFocus=Window{26cc350 u0 com.deaddinner.game/com.deaddinner.game.MainActivity}",
+      "pid": "5086",
       "samePid": true
     },
     {
       "cycle": 2,
-      "focusHome": "mCurrentFocus=Window{224fccf u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
-      "focusApp": "mCurrentFocus=Window{fea1440 u0 com.deaddinner.game/com.deaddinner.game.MainActivity}",
-      "pid": "8048",
+      "focusHome": "mCurrentFocus=Window{b42e06c u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
+      "focusApp": "mCurrentFocus=Window{26cc350 u0 com.deaddinner.game/com.deaddinner.game.MainActivity}",
+      "pid": "5086",
       "samePid": true
     },
     {
       "cycle": 3,
-      "focusHome": "mCurrentFocus=Window{224fccf u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
-      "focusApp": "mCurrentFocus=Window{fea1440 u0 com.deaddinner.game/com.deaddinner.game.MainActivity}",
-      "pid": "8048",
+      "focusHome": "mCurrentFocus=Window{b42e06c u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
+      "focusApp": "mCurrentFocus=Window{26cc350 u0 com.deaddinner.game/com.deaddinner.game.MainActivity}",
+      "pid": "5086",
       "samePid": true
     },
     {
       "cycle": 4,
-      "focusHome": "mCurrentFocus=Window{224fccf u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
-      "focusApp": "mCurrentFocus=Window{fea1440 u0 com.deaddinner.game/com.deaddinner.game.MainActivity}",
-      "pid": "8048",
+      "focusHome": "mCurrentFocus=Window{b42e06c u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
+      "focusApp": "mCurrentFocus=Window{26cc350 u0 com.deaddinner.game/com.deaddinner.game.MainActivity}",
+      "pid": "5086",
       "samePid": true
     },
     {
       "cycle": 5,
-      "focusHome": "mCurrentFocus=Window{224fccf u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
-      "focusApp": "mCurrentFocus=Window{fea1440 u0 com.deaddinner.game/com.deaddinner.game.MainActivity}",
-      "pid": "8048",
+      "focusHome": "mCurrentFocus=Window{b42e06c u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
+      "focusApp": "mCurrentFocus=Window{26cc350 u0 com.deaddinner.game/com.deaddinner.game.MainActivity}",
+      "pid": "5086",
       "samePid": true
     },
     {
       "cycle": 6,
-      "focusHome": "mCurrentFocus=Window{224fccf u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
-      "focusApp": "mCurrentFocus=Window{fea1440 u0 com.deaddinner.game/com.deaddinner.game.MainActivity}",
-      "pid": "8048",
+      "focusHome": "mCurrentFocus=Window{b42e06c u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
+      "focusApp": "mCurrentFocus=Window{26cc350 u0 com.deaddinner.game/com.deaddinner.game.MainActivity}",
+      "pid": "5086",
       "samePid": true
     },
     {
       "cycle": 7,
-      "focusHome": "mCurrentFocus=Window{224fccf u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
-      "focusApp": "mCurrentFocus=Window{fea1440 u0 com.deaddinner.game/com.deaddinner.game.MainActivity}",
-      "pid": "8048",
+      "focusHome": "mCurrentFocus=Window{b42e06c u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
+      "focusApp": "mCurrentFocus=Window{26cc350 u0 com.deaddinner.game/com.deaddinner.game.MainActivity}",
+      "pid": "5086",
       "samePid": true
     },
     {
       "cycle": 8,
-      "focusHome": "mCurrentFocus=Window{224fccf u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
-      "focusApp": "mCurrentFocus=Window{fea1440 u0 com.deaddinner.game/com.deaddinner.game.MainActivity}",
-      "pid": "8048",
+      "focusHome": "mCurrentFocus=Window{b42e06c u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
+      "focusApp": "mCurrentFocus=Window{26cc350 u0 com.deaddinner.game/com.deaddinner.game.MainActivity}",
+      "pid": "5086",
       "samePid": true
     },
     {
       "cycle": 9,
-      "focusHome": "mCurrentFocus=Window{224fccf u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
-      "focusApp": "mCurrentFocus=Window{fea1440 u0 com.deaddinner.game/com.deaddinner.game.MainActivity}",
-      "pid": "8048",
+      "focusHome": "mCurrentFocus=Window{b42e06c u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
+      "focusApp": "mCurrentFocus=Window{26cc350 u0 com.deaddinner.game/com.deaddinner.game.MainActivity}",
+      "pid": "5086",
       "samePid": true
     },
     {
       "cycle": 10,
-      "focusHome": "mCurrentFocus=Window{224fccf u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
-      "focusApp": "mCurrentFocus=Window{fea1440 u0 com.deaddinner.game/com.deaddinner.game.MainActivity}",
-      "pid": "8048",
+      "focusHome": "mCurrentFocus=Window{b42e06c u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
+      "focusApp": "mCurrentFocus=Window{26cc350 u0 com.deaddinner.game/com.deaddinner.game.MainActivity}",
+      "pid": "5086",
       "samePid": true
     }
   ],
@@ -263,43 +263,43 @@
       "label": "after soak",
       "crashBufferLines": [],
       "crashBufferMatchCount": 0,
-      "mainRelevantErrors": [
-        "12-16 15:08:28.350  8048  8068 E chromium: [1216/150828.349884:ERROR:variations_seed_loader.cc(37)] Seed missing signature."
-      ],
-      "mainErrorCount": 1
+      "mainRelevantErrors": [],
+      "mainErrorCount": 0
     },
     {
       "label": "after background cycles",
       "crashBufferLines": [],
       "crashBufferMatchCount": 0,
-      "mainRelevantErrors": [
-        "12-16 15:08:28.350  8048  8068 E chromium: [1216/150828.349884:ERROR:variations_seed_loader.cc(37)] Seed missing signature."
-      ],
-      "mainErrorCount": 1
+      "mainRelevantErrors": [],
+      "mainErrorCount": 0
     }
   ],
   "notes": [
-    "FPS/frame gates fail because the emulator uses SwiftShader software rendering and the host was at 90-96% CPU load (another emulator and other jobs running); real-phone performance is unverified.",
-    "Same-emulator A/B (30 s windows) showed the world bake improved summary mean FPS from 26.23 to 28.83 (+9.9%) and janky frames from 77.38% to 72.14%.",
-    "Battery 100 percent / 25 C is fixed emulator test data; not a real drain/heat measurement.",
-    "Emulator runs with -no-audio; audio was verified on the debug APK and Chromium tests.",
-    "Release has no debug bridge; JS console errors are not directly readable. Logcat shows 0 crash/ANR and one benign Chromium startup warning (Seed missing signature).",
-    "Gameplay clarity pass: the release APK was rebuilt (sha256 da43ce62e1ba9910263c3dbea3b9ba253aca9d397b97e1967246ebca4b8bae58; JS assets/public/assets/index-BuzH7wGF.js) and screenshot 10 was refreshed on the new build on a dedicated emulator (Wave 1 · 6 left, HP 80, two glowing bolts, counter/cloche clear, 0 crash matches). Soak/frame/memory/background-cycle measurements above were recorded on the prior build.",
-    "The gpuP90Ms 4950 value appears in every dedicated emulator run, including the no-bake A/B run, so it is an emulator-start artifact."
+    "FPS and frame-time gates fail on the emulator: framestats mean 22.88 FPS and p95 85.93 ms; summary 1439 frames over 60 s (about 23.98 FPS), 83.11% janky frames and p95 117 ms. The emulator uses SwiftShader software rendering and the host CPU was busy (post-run load sample 100%); real-phone performance is unverified.",
+    "In this 60 s window the framestats max frame was 95.17 ms with 0 intervals over 100 ms, so the normal-play >100 ms spike gate passed on this run; earlier emulator runs failed it. This is one window on software GPU, not real-phone evidence.",
+    "Same-emulator A/B (30 s windows, prior build) showed the world bake improved summary mean FPS from 26.23 to 28.83 (+9.9%) and janky frames from 77.38% to 72.14%.",
+    "Battery 100 percent / 25 C is fixed emulator test data; thermal status 0 and test sensor 30.8 C. These are not real drain or heat measurements.",
+    "The emulator runs with -no-audio; audio unlock, decode and loops were verified on the current debug APK via the WebView bridge and in Chromium tests. No acoustic recording was made.",
+    "Release has no debug bridge; JS console errors are not directly readable. Logcat scan: 0 crash-buffer matches and 0 main/system error matches.",
+    "Current build: release APK sha256 4c9bc44f64961caeb80851fbfee9523885b22858a59e9b337372f138928bc4e2 (6,055,611 bytes; JS assets/public/assets/index-0Mhuhqjp.js). The 10-minute soak, frame, memory and background-cycle numbers in this report were recorded on this current release APK on isolated emulator-5558 (AVD dead-dinner-verify).",
+    "Warm start was measured manually after the soak because the script first HOME -> am start -W attempt right after the cold launch returned LaunchState UNKNOWN with no TotalTime; the manual HOME -> start returned HOT 151 ms TotalTime / 172 ms WaitTime. gates.warmStartMs uses that manual value.",
+    "Physical Pixel 10 (10.0.0.133:33837) did not respond to adb connect and adb mdns returned no services; all device results are from the emulator.",
+    "Screenshot 10 is mid-soak gameplay at t=120 s on the current release APK; screenshot 11 is the end-of-soak frame at t=600 s. Screenshot 09 (Game Over) remains from the prior release build.",
+    "No AAB was built. The release APK is signed with the local test keystore via gitignored android/app/keystore.properties; replace that key before a store upload."
   ],
   "soak": {
-    "elapsedSec": 601.2,
-    "cycles": 451,
+    "elapsedSec": 601.5,
+    "cycles": 455,
     "loopErrors": [],
     "finalMem": {
-      "totalPssKb": 77968,
-      "totalPssMiB": 76.1,
-      "Java Heap": 5128,
-      "Native Heap": 19032,
+      "totalPssKb": 78624,
+      "totalPssMiB": 76.8,
+      "Java Heap": 5056,
+      "Native Heap": 19004,
       "Graphics": 0,
-      "Stack": 1148,
-      "Code": 9024,
-      "timeSec": 601.2
+      "Stack": 1144,
+      "Code": 9048,
+      "timeSec": 601.5
     },
     "finalBattery": {
       "levelPercent": 100,
@@ -314,107 +314,111 @@
         "status": 0
       }
     },
-    "pid": "8048",
-    "focus": "  mCurrentFocus=Window{fea1440 u0 com.deaddinner.game/com.deaddinner.game.MainActivity}\r"
+    "pid": "5086",
+    "focus": "  mCurrentFocus=Window{26cc350 u0 com.deaddinner.game/com.deaddinner.game.MainActivity}\r"
   },
   "background": {
-    "pidBefore": "8048",
-    "pidAfter": "8048",
+    "pidBefore": "5086",
+    "pidAfter": "5086",
     "cycles": [
       {
         "cycle": 1,
-        "focusHome": "mCurrentFocus=Window{224fccf u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
-        "focusApp": "mCurrentFocus=Window{fea1440 u0 com.deaddinner.game/com.deaddinner.game.MainActivity}",
-        "pid": "8048",
+        "focusHome": "mCurrentFocus=Window{b42e06c u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
+        "focusApp": "mCurrentFocus=Window{26cc350 u0 com.deaddinner.game/com.deaddinner.game.MainActivity}",
+        "pid": "5086",
         "samePid": true
       },
       {
         "cycle": 2,
-        "focusHome": "mCurrentFocus=Window{224fccf u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
-        "focusApp": "mCurrentFocus=Window{fea1440 u0 com.deaddinner.game/com.deaddinner.game.MainActivity}",
-        "pid": "8048",
+        "focusHome": "mCurrentFocus=Window{b42e06c u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
+        "focusApp": "mCurrentFocus=Window{26cc350 u0 com.deaddinner.game/com.deaddinner.game.MainActivity}",
+        "pid": "5086",
         "samePid": true
       },
       {
         "cycle": 3,
-        "focusHome": "mCurrentFocus=Window{224fccf u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
-        "focusApp": "mCurrentFocus=Window{fea1440 u0 com.deaddinner.game/com.deaddinner.game.MainActivity}",
-        "pid": "8048",
+        "focusHome": "mCurrentFocus=Window{b42e06c u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
+        "focusApp": "mCurrentFocus=Window{26cc350 u0 com.deaddinner.game/com.deaddinner.game.MainActivity}",
+        "pid": "5086",
         "samePid": true
       },
       {
         "cycle": 4,
-        "focusHome": "mCurrentFocus=Window{224fccf u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
-        "focusApp": "mCurrentFocus=Window{fea1440 u0 com.deaddinner.game/com.deaddinner.game.MainActivity}",
-        "pid": "8048",
+        "focusHome": "mCurrentFocus=Window{b42e06c u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
+        "focusApp": "mCurrentFocus=Window{26cc350 u0 com.deaddinner.game/com.deaddinner.game.MainActivity}",
+        "pid": "5086",
         "samePid": true
       },
       {
         "cycle": 5,
-        "focusHome": "mCurrentFocus=Window{224fccf u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
-        "focusApp": "mCurrentFocus=Window{fea1440 u0 com.deaddinner.game/com.deaddinner.game.MainActivity}",
-        "pid": "8048",
+        "focusHome": "mCurrentFocus=Window{b42e06c u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
+        "focusApp": "mCurrentFocus=Window{26cc350 u0 com.deaddinner.game/com.deaddinner.game.MainActivity}",
+        "pid": "5086",
         "samePid": true
       },
       {
         "cycle": 6,
-        "focusHome": "mCurrentFocus=Window{224fccf u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
-        "focusApp": "mCurrentFocus=Window{fea1440 u0 com.deaddinner.game/com.deaddinner.game.MainActivity}",
-        "pid": "8048",
+        "focusHome": "mCurrentFocus=Window{b42e06c u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
+        "focusApp": "mCurrentFocus=Window{26cc350 u0 com.deaddinner.game/com.deaddinner.game.MainActivity}",
+        "pid": "5086",
         "samePid": true
       },
       {
         "cycle": 7,
-        "focusHome": "mCurrentFocus=Window{224fccf u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
-        "focusApp": "mCurrentFocus=Window{fea1440 u0 com.deaddinner.game/com.deaddinner.game.MainActivity}",
-        "pid": "8048",
+        "focusHome": "mCurrentFocus=Window{b42e06c u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
+        "focusApp": "mCurrentFocus=Window{26cc350 u0 com.deaddinner.game/com.deaddinner.game.MainActivity}",
+        "pid": "5086",
         "samePid": true
       },
       {
         "cycle": 8,
-        "focusHome": "mCurrentFocus=Window{224fccf u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
-        "focusApp": "mCurrentFocus=Window{fea1440 u0 com.deaddinner.game/com.deaddinner.game.MainActivity}",
-        "pid": "8048",
+        "focusHome": "mCurrentFocus=Window{b42e06c u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
+        "focusApp": "mCurrentFocus=Window{26cc350 u0 com.deaddinner.game/com.deaddinner.game.MainActivity}",
+        "pid": "5086",
         "samePid": true
       },
       {
         "cycle": 9,
-        "focusHome": "mCurrentFocus=Window{224fccf u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
-        "focusApp": "mCurrentFocus=Window{fea1440 u0 com.deaddinner.game/com.deaddinner.game.MainActivity}",
-        "pid": "8048",
+        "focusHome": "mCurrentFocus=Window{b42e06c u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
+        "focusApp": "mCurrentFocus=Window{26cc350 u0 com.deaddinner.game/com.deaddinner.game.MainActivity}",
+        "pid": "5086",
         "samePid": true
       },
       {
         "cycle": 10,
-        "focusHome": "mCurrentFocus=Window{224fccf u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
-        "focusApp": "mCurrentFocus=Window{fea1440 u0 com.deaddinner.game/com.deaddinner.game.MainActivity}",
-        "pid": "8048",
+        "focusHome": "mCurrentFocus=Window{b42e06c u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
+        "focusApp": "mCurrentFocus=Window{26cc350 u0 com.deaddinner.game/com.deaddinner.game.MainActivity}",
+        "pid": "5086",
         "samePid": true
       }
     ]
   },
   "gates": {
-    "coldStartMs": 1740,
-    "warmStartMs": 408,
-    "meanFps": 13.75,
-    "frameP95Ms": 75.87,
-    "frameMaxMs": 2167.03,
-    "framesOver100ms": 4,
-    "memoryPssMiBMin5": 76.9,
-    "memoryPssMiBMin10": 79.1,
-    "memoryGrowthPercent": 2.83,
+    "coldStartMs": 2236,
+    "warmStartMs": 151,
+    "meanFps": 22.88,
+    "frameP95Ms": 85.93,
+    "frameMaxMs": 95.17,
+    "framesOver100ms": 0,
+    "memoryPssMiBMin5": 74.2,
+    "memoryPssMiBMin10": 78.9,
+    "memoryGrowthPercent": 6.37,
     "backgroundCyclesSamePid": 10,
     "backgroundCyclesFocused": 10,
-    "logErrors": 2
+    "logErrors": 0
   },
-  "finishedAt": "2026-12-16T20:19:32.728Z",
-  "environment": "dedicated emulator (isolated AVD), Android 15 (API 35), 1080x2400, -no-window -no-audio -gpu swiftshader_indirect (software GPU), host CPU load 90-96%",
+  "finishedAt": "2026-12-17T02:27:06.458Z",
+  "environment": "dedicated emulator (AVD dead-dinner-verify, emulator-5558), Android 15 (API 35), 1080x2400, -no-window -no-audio -gpu swiftshader_indirect (software GPU), host CPU load high (post-run sample 100%)",
   "inputMethod": "adb shell input swipe on stick zones + KEYCODE_ENTER retry every second cycle",
   "releaseApk": {
     "path": "android/app/build/outputs/apk/release/app-release.apk",
-    "bytes": 6055603,
-    "sha256": "da43ce62e1ba9910263c3dbea3b9ba253aca9d397b97e1967246ebca4b8bae58",
-    "js": "assets/public/assets/index-BuzH7wGF.js"
+    "bytes": 6055611,
+    "sha256": "4c9bc44f64961caeb80851fbfee9523885b22858a59e9b337372f138928bc4e2",
+    "js": "assets/public/assets/index-0Mhuhqjp.js",
+    "signed": true,
+    "signature": "APK Signature Scheme v2 verified",
+    "signer": "CN=Dead Dinner Test, OU=QA, O=Dead Dinner, L=Test, ST=Test, C=US",
+    "aabBuilt": false
   },
   "benchmarks": {
     "before": {

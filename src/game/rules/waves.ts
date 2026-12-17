@@ -200,7 +200,13 @@ export class WaveDirector {
       const spawnIndex = Math.floor(this.rng() * this.spawnPoints.length);
       result.spawns.push(createSpawnInstruction(this.wave, spawnIndex, this.rng, this.spawnPoints));
       this.spawned += 1;
-      this.spawnTimer = getWaveSpawnInterval(this.wave);
+      // Keep the leftover time so spawns do not drift by one frame per zombie.
+      const interval = getWaveSpawnInterval(this.wave);
+      this.spawnTimer += interval;
+      if (this.spawnTimer <= 0) {
+        // A long frame (for example after a pause) cannot bank extra spawns.
+        this.spawnTimer = interval;
+      }
     }
 
     if (this.spawned >= this.total && this.killed >= this.spawned) {

@@ -3,7 +3,7 @@
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 
-const ADB = process.env.ADB || 'C:\\Users\\alpha\\Android\\Sdk\\platform-tools\\adb.exe';
+const ADB = process.env.ADB || 'adb';
 const DEVICE = process.env.ANDROID_SERIAL || 'emulator-5554';
 const PORT = process.env.CDP_PORT || '9222';
 const CYCLES = Number(process.env.CYCLES || 10);

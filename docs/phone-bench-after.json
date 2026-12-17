@@ -1,7 +1,7 @@
 {
   "label": "after",
   "timestamp": "2026-12-16T20:07:59.183Z",
-  "environment": "emulator-5556 Android 15, swiftshader_indirect software GPU, 2400x1080",
+  "environment": "dedicated emulator Android 15, swiftshader_indirect software GPU, 2400x1080",
   "coldStartMs": 1869,
   "windowSeconds": 60,
   "warmupSeconds": 10,

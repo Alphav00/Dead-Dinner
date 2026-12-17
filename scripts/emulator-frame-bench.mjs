@@ -5,7 +5,7 @@
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 
-const ADB = process.env.ADB || 'C:\\Users\\alpha\\Android\\Sdk\\platform-tools\\adb.exe';
+const ADB = process.env.ADB || 'adb';
 const DEVICE = process.env.ANDROID_SERIAL || 'emulator-5554';
 const PACKAGE = 'com.deaddinner.game';
 const ACTIVITY = `${PACKAGE}/.MainActivity`;

@@ -4,14 +4,14 @@ Date: 2026-12-16
 
 ## Status
 
-The UI fixes, the release performance change, and the remaining gameplay clarity fixes are implemented and checked. The gameplay clarity fixes are in the rebuilt debug and release APKs, and screenshot 10 was recaptured on the new release APK on isolated `emulator-5556`. The multi-minute soak, memory, frame and background-cycle measurements below were recorded on the prior release build and were not rerun for this pass.
+The UI fixes, the release performance change, and the remaining gameplay clarity fixes are implemented and checked. The gameplay clarity fixes are in the rebuilt debug and release APKs, and screenshot 10 was recaptured on the new release APK on an isolated emulator. The multi-minute soak, memory, frame and background-cycle measurements below were recorded on the prior release build and were not rerun for this pass.
 
 - **Debug APK** (with test bridge): functional checks, first-tap audio unlock, Board Up gating, pause/resume, pointer latency and 10 background cycles passed on the isolated emulator.
 - **Release APK** (production bundle, no bridge): cold/warm start, 10-minute soak, memory growth, 10 background cycles and crash/ANR scan passed on the isolated emulator. **Frame-rate gates still fail on this emulator** (software GPU plus heavy host CPU load); these numbers do not show real-phone performance.
 - **Performance change:** the static diner world is baked once into a 1280×720 RenderTexture (about 330 images become one quad). A same-emulator A/B run showed summary mean FPS 28.83 with the bake vs. 26.23 without it (+9.9%) and janky frames 72.14% vs. 77.38%.
-- The physical Pixel 10 (`10.0.0.133:33837`) is still unreachable from this machine.
+- A physical phone was not reachable from this machine.
 - Audio was not recorded acoustically (emulator runs with `-no-audio`). Audio decoding, unlock and loop state were verified on the debug APK and in Chromium.
-- Another process repeatedly launched `dev.lattice.crackpipe` on shared `emulator-5554` and stole focus during the first after-change benchmark. Final device runs therefore used an isolated AVD, `dead-dinner-test`, on `emulator-5556` (same Android 15 / 1080×2400 / `swiftshader_indirect` setup). The clean baseline benchmark was recorded earlier on `emulator-5554`. Host CPU load during the final emulator runs was 90–96% because another emulator and other jobs were running.
+- Another process on the shared default emulator stole focus during the first after-change benchmark. Final device runs therefore used an isolated AVD on a dedicated emulator (same Android 15 / 1080×2400 / `swiftshader_indirect` setup). The clean baseline benchmark was recorded earlier on the shared emulator. Host CPU load during the final emulator runs was 90–96% because another emulator and other jobs were running.
 
 ## Builds
 
@@ -55,7 +55,7 @@ Release bridge check: the release APK has 0 `__GAME_TEST__` or `testBridge` asse
 
 - Rebuilt `app-debug.apk` from `dist-e2e`; the test-bridge chunk `testBridge-B59ibXis.js` is present.
 - Rebuilt `app-release.apk` from production `dist`; `index-BuzH7wGF.js` is present and no test-bridge strings are present.
-- Installed the new release APK on isolated AVD `dead-dinner-test` (`emulator-5556`, Android 15, 1080×2400, `-no-window -no-audio -gpu swiftshader_indirect`).
+- Installed the new release APK on an isolated AVD (Android 15, 1080×2400, `-no-window -no-audio -gpu swiftshader_indirect`).
 - Played a short session and captured `docs/screenshots/10_release_gameplay.png` while firing: HP 80, credits 100, `Wave 1 · 6 left`, two glowing bolts in flight, and the counter/cloche clear with zombies in front.
 - Process stayed on PID 2943; `logcat -b crash` found 0 Dead Dinner crash, FATAL or ANR matches.
 - Screenshot 10: 1,374,374 bytes, SHA-256 `42ed67225c27a8811824b9c412d707b3f64ece4716810d1ddbabc3b7ac4bb5fc`.
@@ -65,7 +65,7 @@ Release bridge check: the release APK has 0 `__GAME_TEST__` or `testBridge` asse
 
 These results are from the prior debug build; the rebuilt debug APK was verified to contain the test bridge but was not rerun through `scripts/phone-functional.mjs`.
 
-Source: `docs/phone-functional-report.json` (fresh run on `emulator-5556`, `2026-12-16T20:21:53Z` to `2026-12-16T20:22:26Z`). `scripts/phone-functional.mjs` used the WebView debug bridge.
+Source: `docs/phone-functional-report.json` (fresh run on the emulator, `2026-12-16T20:21:53Z` to `2026-12-16T20:22:26Z`). `scripts/phone-functional.mjs` used the WebView debug bridge.
 
 | Check | Result |
 | --- | --- |
@@ -83,7 +83,7 @@ Source: `docs/phone-functional-report.json` (fresh run on `emulator-5556`, `2026
 
 Debug background cycles: `scripts/phone-background.mjs` ran 10 × (HOME, foreground) on the debug APK (`docs/phone-background-report.json`). All 10 cycles returned to the same PID (14823), `ready: true`, errors `[]`, audio `running → running`, `elapsedAdvanced: true`.
 
-Debug cold start on `emulator-5556`: 3652 ms (`am start -W`, after `pm clear`).
+Debug cold start on the emulator: 3652 ms (`am start -W`, after `pm clear`).
 
 ## Release benchmark and profiling
 
@@ -91,7 +91,7 @@ Debug cold start on `emulator-5556`: 3652 ms (`am start -W`, after `pm clear`).
 
 `GameScene.createWorld()` draws the static floor, walls, overlays and props once into a 1280×720 RenderTexture with `batchDrawFrame`, then ends the draw. Per-frame drawing drops from about 330 images to one quad; characters, bullets, barricades and controls draw above it.
 
-Same-emulator A/B test (30 s window, 8 s warmup, identical input script, `emulator-5556`, host CPU load about 90%):
+Same-emulator A/B test (30 s window, 8 s warmup, identical input script, dedicated emulator, host CPU load about 90%):
 
 | Metric | Without bake | With bake | Change |
 | --- | --- | --- | --- |
@@ -102,14 +102,14 @@ Same-emulator A/B test (30 s window, 8 s warmup, identical input script, `emulat
 | Summary p90 | 97 ms | 93 ms | −4 ms |
 | Summary p95 | 105 ms | 101 ms | −4 ms |
 
-Sources: `docs/phone-bench-ab-nobake.json`, `docs/phone-bench-ab-bake.json`. Framestats during these short runs was noisy: the baked run hit one host stall (`maxMs 1655.74`, 3 intervals > 100 ms) while the no-bake run did not (`maxMs 69.95`); the summary `dumpsys gfxinfo` distribution is the stable A/B signal. All `emulator-5556` runs also report `gpuP90Ms: 4950` even with the bake disabled, so that value is an emulator-start artifact and is not used for comparison.
+Sources: `docs/phone-bench-ab-nobake.json`, `docs/phone-bench-ab-bake.json`. Framestats during these short runs was noisy: the baked run hit one host stall (`maxMs 1655.74`, 3 intervals > 100 ms) while the no-bake run did not (`maxMs 69.95`); the summary `dumpsys gfxinfo` distribution is the stable A/B signal. All dedicated emulator runs also report `gpuP90Ms: 4950` even with the bake disabled, so that value is an emulator-start artifact and is not used for comparison.
 
 ### Baseline vs. after-change on the emulator
 
 | Run | Device / conditions | Cold start | Summary frames / mean FPS | Summary p50 / p90 / p95 | Framestats mean FPS / p95 / max | Focus at end |
 | --- | --- | --- | --- | --- | --- | --- |
-| Before (`docs/phone-bench-before.json`) | `emulator-5554`, earlier, lower host load | 1523 ms | 1786 / 29.77 | 23 / 42 / 53 ms | 50.06 / 28.9 / 75.19 ms | not recorded (old script) |
-| After (`docs/phone-bench-after.json`) | `emulator-5556`, host CPU load 90–96% | 1869 ms | 1420 / 23.67 | 73 / 113 / 125 ms | 15.23 / 81.55 / 2282.18 ms | `com.deaddinner.game/.MainActivity` |
+| Before (`docs/phone-bench-before.json`) | shared emulator, earlier, lower host load | 1523 ms | 1786 / 29.77 | 23 / 42 / 53 ms | 50.06 / 28.9 / 75.19 ms | not recorded (old script) |
+| After (`docs/phone-bench-after.json`) | dedicated emulator, host CPU load 90–96% | 1869 ms | 1420 / 23.67 | 73 / 113 / 125 ms | 15.23 / 81.55 / 2282.18 ms | `com.deaddinner.game/.MainActivity` |
 
 The absolute before/after numbers are **not directly comparable**: the baseline ran on another emulator instance under lower host load, while the final run shared the host with a second emulator and other heavy jobs. They are recorded for completeness; the same-emulator A/B table above is the controlled comparison. The benchmark script now also records `focusAtEnd` so lost focus is visible in the report.
 
@@ -119,7 +119,7 @@ The soak, frame, memory and background-cycle numbers below were recorded on the 
 
 Source: `docs/phone-release-report.json`, `docs/phone-release-framestats.txt`, script `scripts/emulator-release-soak.mjs`.
 
-Environment: `emulator-5556` (AVD `dead-dinner-test`), Android 15 (API 35), 1080×2400, `-no-window -no-audio -gpu swiftshader_indirect` (software GPU), host CPU load 90–96%. Soak input was automatic: `adb shell input swipe` on the two stick zones every ~1.3 s plus `KEYCODE_ENTER` every second cycle to retry from game over. This is synthetic input, not a human player.
+Environment: dedicated emulator (isolated AVD), Android 15 (API 35), 1080×2400, `-no-window -no-audio -gpu swiftshader_indirect` (software GPU), host CPU load 90–96%. Soak input was automatic: `adb shell input swipe` on the two stick zones every ~1.3 s plus `KEYCODE_ENTER` every second cycle to retry from game over. This is synthetic input, not a human player.
 
 | Measurement | Result |
 | --- | --- |
@@ -156,9 +156,9 @@ Environment: `emulator-5556` (AVD `dead-dinner-test`), Android 15 (API 35), 1080
 - **Real-phone performance gates (FPS, frame time, normal-play >100 ms spikes) are unverified.** The emulator's software GPU and the current host CPU contention make absolute frame numbers far below the target; a physical device is needed to decide these gates. The same-emulator A/B run is the reliable evidence for the world-bake change.
 - **Release JS console errors are not directly observable** because the release bundle has no test bridge. Evidence is the logcat scan (0 crash/ANR, 1 benign Chromium warning) plus debug-bridge and Chromium test runs.
 - **Audio was not captured acoustically on a device**, and battery drain / temperature were not measured on real hardware.
-- The rebuilt debug and release APKs include the gameplay clarity fixes. Screenshot 10 was refreshed on the new release APK on isolated `emulator-5556`. The 10-minute soak, frame, memory and background-cycle numbers still come from the prior build; rerun `scripts/emulator-release-soak.mjs` on the new APK to refresh them. Screenshots 09 and 11 remain from the prior build (Game Over screens, unaffected by the gameplay changes).
-- Physical Pixel 10 (`10.0.0.133:33837`) did not respond to `adb connect`; `adb mdns services` returned no entries.
-- Shared `emulator-5554` was concurrently driven by another process (`dev.lattice.crackpipe` via `com.android.shell`), so it was not used for the final measurements.
+- The rebuilt debug and release APKs include the gameplay clarity fixes. Screenshot 10 was refreshed on the new release APK on the isolated emulator. The 10-minute soak, frame, memory and background-cycle numbers still come from the prior build; rerun `scripts/emulator-release-soak.mjs` on the new APK to refresh them. Screenshots 09 and 11 remain from the prior build (Game Over screens, unaffected by the gameplay changes).
+- A physical phone did not respond to `adb connect`; `adb mdns services` returned no entries.
+- The shared default emulator was concurrently driven by another process, so it was not used for the final measurements.
 
 ## Post-audit cleanup
 

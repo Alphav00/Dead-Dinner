@@ -137,6 +137,19 @@ describe('WaveDirector', () => {
     expect(director.spawned).toBe(2);
   });
 
+  it('keeps the leftover time after a spawn to avoid drift', () => {
+    const director = new WaveDirector(createRng(5));
+    director.forceWave(1); // Wave 1 interval is 1850 ms.
+    expect(director.update(0).spawns).toHaveLength(1);
+    expect(director.spawnTimer).toBe(1850);
+    // A frame 10 ms late keeps the 10 ms overrun for the next spawn.
+    expect(director.update(1860).spawns).toHaveLength(1);
+    expect(director.spawnTimer).toBe(1840);
+    // A very long frame does not bank extra spawns.
+    expect(director.update(10_000).spawns).toHaveLength(1);
+    expect(director.spawnTimer).toBe(1850);
+  });
+
   it('ends a wave only after all zombies have spawned and died', () => {
     const director = new WaveDirector(createRng(11));
     director.forceWave(1);

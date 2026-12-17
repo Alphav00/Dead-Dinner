@@ -1,5 +1,5 @@
 {
-  "device": "emulator-5556",
+  "device": "dedicated emulator",
   "cycles": [
     {
       "cycle": 1,

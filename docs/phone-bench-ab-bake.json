@@ -1,7 +1,7 @@
 {
   "label": "ab-bake",
   "timestamp": "2026-12-16T20:05:33.614Z",
-  "environment": "emulator-5556 Android 15, swiftshader_indirect software GPU, 2400x1080",
+  "environment": "dedicated emulator Android 15, swiftshader_indirect software GPU, 2400x1080",
   "coldStartMs": 1454,
   "windowSeconds": 30,
   "warmupSeconds": 8,

@@ -1,0 +1,40 @@
+{
+  "label": "before",
+  "timestamp": "2026-12-16T19:35:37.315Z",
+  "environment": "shared emulator Android 15, swiftshader_indirect software GPU, 2400x1080",
+  "coldStartMs": 1523,
+  "windowSeconds": 60,
+  "warmupSeconds": 10,
+  "inputCycles": 63,
+  "pid": "7041",
+  "summary": {
+    "totalFrames": 1786,
+    "jankyFrames": 199,
+    "jankyPercent": 11.14,
+    "legacyJankyPercent": 95.46,
+    "p50Ms": 23,
+    "p90Ms": 42,
+    "p95Ms": 53,
+    "p99Ms": 150,
+    "missedVsync": 29,
+    "slowUiThread": 128,
+    "slowIssueDraw": 195,
+    "frameDeadlineMissed": 199,
+    "gpuP50Ms": 2,
+    "gpuP90Ms": 19,
+    "meanFps": 29.77
+  },
+  "framestats": {
+    "completedFrames": 120,
+    "spanSeconds": 2.38,
+    "meanFps": 50.06,
+    "intervalMeanMs": 19.98,
+    "p50Ms": 18.64,
+    "p90Ms": 26.43,
+    "p95Ms": 28.9,
+    "p99Ms": 59.98,
+    "maxMs": 75.19,
+    "over33ms": 4,
+    "over100ms": 0
+  }
+}

@@ -1,0 +1,235 @@
+{
+ "frames": {
+  "jukebox": {
+   "frame": {
+    "x": 4,
+    "y": 4,
+    "w": 80,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 80,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 80,
+    "h": 112
+   }
+  },
+  "counter_mid": {
+   "frame": {
+    "x": 88,
+    "y": 4,
+    "w": 128,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 96
+   }
+  },
+  "table_a": {
+   "frame": {
+    "x": 220,
+    "y": 4,
+    "w": 128,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 96
+   }
+  },
+  "table_b": {
+   "frame": {
+    "x": 352,
+    "y": 4,
+    "w": 128,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 96
+   }
+  },
+  "counter_left": {
+   "frame": {
+    "x": 484,
+    "y": 4,
+    "w": 64,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 64,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 64,
+    "h": 96
+   }
+  },
+  "counter_right": {
+   "frame": {
+    "x": 552,
+    "y": 4,
+    "w": 64,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 64,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 64,
+    "h": 96
+   }
+  },
+  "neon_sign_a": {
+   "frame": {
+    "x": 620,
+    "y": 4,
+    "w": 160,
+    "h": 64
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 160,
+    "h": 64
+   },
+   "sourceSize": {
+    "w": 160,
+    "h": 64
+   }
+  },
+  "neon_sign_b": {
+   "frame": {
+    "x": 784,
+    "y": 4,
+    "w": 160,
+    "h": 64
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 160,
+    "h": 64
+   },
+   "sourceSize": {
+    "w": 160,
+    "h": 64
+   }
+  },
+  "neon_sign_c": {
+   "frame": {
+    "x": 4,
+    "y": 120,
+    "w": 160,
+    "h": 64
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 160,
+    "h": 64
+   },
+   "sourceSize": {
+    "w": 160,
+    "h": 64
+   }
+  },
+  "neon_sign_d": {
+   "frame": {
+    "x": 168,
+    "y": 120,
+    "w": 160,
+    "h": 64
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 160,
+    "h": 64
+   },
+   "sourceSize": {
+    "w": 160,
+    "h": 64
+   }
+  },
+  "pie_case": {
+   "frame": {
+    "x": 332,
+    "y": 120,
+    "w": 96,
+    "h": 64
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 96,
+    "h": 64
+   },
+   "sourceSize": {
+    "w": 96,
+    "h": 64
+   }
+  }
+ },
+ "meta": {
+  "app": "Dead-Dinner Kit Builder",
+  "version": "1.0",
+  "image": "diner_props.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 1024,
+   "h": 512
+  },
+  "scale": "1"
+ }
+}

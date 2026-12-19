@@ -1,0 +1,219 @@
+{
+ "sfx": {
+  "player_step_1": {
+   "duration": 0.13,
+   "peak": 0.3845,
+   "rms": 0.0551,
+   "bytes": 11510
+  },
+  "player_step_2": {
+   "duration": 0.13,
+   "peak": 0.3954,
+   "rms": 0.059,
+   "bytes": 11510
+  },
+  "player_step_3": {
+   "duration": 0.13,
+   "peak": 0.3909,
+   "rms": 0.0574,
+   "bytes": 11510
+  },
+  "player_hurt": {
+   "duration": 0.42,
+   "peak": 0.68,
+   "rms": 0.1936,
+   "bytes": 37088
+  },
+  "player_death": {
+   "duration": 1.15,
+   "peak": 0.72,
+   "rms": 0.1638,
+   "bytes": 101472
+  },
+  "blaster_fire_1": {
+   "duration": 0.17,
+   "peak": 0.64,
+   "rms": 0.1347,
+   "bytes": 15038
+  },
+  "blaster_fire_2": {
+   "duration": 0.17,
+   "peak": 0.64,
+   "rms": 0.1304,
+   "bytes": 15038
+  },
+  "bullet_impact_1": {
+   "duration": 0.16,
+   "peak": 0.4956,
+   "rms": 0.0579,
+   "bytes": 14156
+  },
+  "bullet_impact_2": {
+   "duration": 0.16,
+   "peak": 0.4652,
+   "rms": 0.0612,
+   "bytes": 14156
+  },
+  "zombie_groan_1": {
+   "duration": 0.62,
+   "peak": 0.52,
+   "rms": 0.162,
+   "bytes": 54728
+  },
+  "zombie_groan_2": {
+   "duration": 0.5,
+   "peak": 0.52,
+   "rms": 0.1576,
+   "bytes": 44144
+  },
+  "zombie_groan_3": {
+   "duration": 0.72,
+   "peak": 0.52,
+   "rms": 0.1662,
+   "bytes": 63548
+  },
+  "runner_squeal_1": {
+   "duration": 0.3,
+   "peak": 0.5,
+   "rms": 0.1614,
+   "bytes": 26504
+  },
+  "runner_squeal_2": {
+   "duration": 0.3,
+   "peak": 0.5,
+   "rms": 0.1614,
+   "bytes": 26504
+  },
+  "zombie_hit_1": {
+   "duration": 0.2,
+   "peak": 0.5502,
+   "rms": 0.0923,
+   "bytes": 17684
+  },
+  "zombie_hit_2": {
+   "duration": 0.2,
+   "peak": 0.5706,
+   "rms": 0.1108,
+   "bytes": 17684
+  },
+  "zombie_die_1": {
+   "duration": 0.5,
+   "peak": 0.58,
+   "rms": 0.1711,
+   "bytes": 44144
+  },
+  "zombie_die_2": {
+   "duration": 0.58,
+   "peak": 0.58,
+   "rms": 0.1566,
+   "bytes": 51200
+  },
+  "zombie_die_3": {
+   "duration": 0.46,
+   "peak": 0.58,
+   "rms": 0.1726,
+   "bytes": 40616
+  },
+  "zombie_spawn": {
+   "duration": 0.6,
+   "peak": 0.5,
+   "rms": 0.1273,
+   "bytes": 52964
+  },
+  "board_build": {
+   "duration": 0.44,
+   "peak": 0.62,
+   "rms": 0.0947,
+   "bytes": 38852
+  },
+  "board_hit_1": {
+   "duration": 0.19,
+   "peak": 0.4999,
+   "rms": 0.0905,
+   "bytes": 16802
+  },
+  "board_hit_2": {
+   "duration": 0.19,
+   "peak": 0.4844,
+   "rms": 0.0919,
+   "bytes": 16802
+  },
+  "board_break": {
+   "duration": 0.56,
+   "peak": 0.5995,
+   "rms": 0.0716,
+   "bytes": 49436
+  },
+  "credit_tick": {
+   "duration": 0.34,
+   "peak": 0.4532,
+   "rms": 0.0882,
+   "bytes": 30032
+  },
+  "wave_start": {
+   "duration": 0.95,
+   "peak": 0.62,
+   "rms": 0.1286,
+   "bytes": 83834
+  },
+  "wave_clear": {
+   "duration": 1.35,
+   "peak": 0.64,
+   "rms": 0.1178,
+   "bytes": 119114
+  },
+  "ui_tap": {
+   "duration": 0.09,
+   "peak": 0.3214,
+   "rms": 0.0767,
+   "bytes": 7982
+  },
+  "ui_denied": {
+   "duration": 0.28,
+   "peak": 0.4,
+   "rms": 0.1683,
+   "bytes": 24740
+  }
+ },
+ "loops": {
+  "lowHealth": {
+   "duration": 4.0,
+   "peak": 0.58,
+   "rms": 0.1047,
+   "bytes": 14612
+  }
+ },
+ "music": {
+  "base": {
+   "duration": 72.0,
+   "peak": 0.82,
+   "rms": 0.152,
+   "bytes": 724414
+  },
+  "chase": {
+   "duration": 72.0,
+   "peak": 0.82,
+   "rms": 0.0991,
+   "bytes": 894889
+  },
+  "gameOver": {
+   "duration": 5.0,
+   "peak": 0.78,
+   "rms": 0.133,
+   "bytes": 41837
+  }
+ },
+ "ambience": {
+  "diner": {
+   "duration": 24.0,
+   "peak": 0.24,
+   "rms": 0.0627,
+   "bytes": 152518
+  }
+ },
+ "loopBoundaryDelta": {
+  "base": 0.00486,
+  "chase": 0.00358,
+  "ambience": 0.00104
+ }
+}
